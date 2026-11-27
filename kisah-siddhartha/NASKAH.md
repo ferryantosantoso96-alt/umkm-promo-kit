@@ -42,16 +42,26 @@ Durasi akhir 32,5 dtk (narasi 0,3–30,0 + kartu bersambung 30,1–32,5). Render
 
 *Eps 2–8 di bawah masih draf awal. Akan ditulis ulang ke bahasa anak SD satu per satu setelah episode sebelumnya disetujui.*
 
-## Eps 2/8 — Istana Tanpa Duka
+## Eps 2/8 — Istana Tanpa Duka ✏️ *versi anak SD — menunggu persetujuan*
 
-| Detik | Visual | Narasi (VO) |
+| Momen | Visual (gerak) | Narasi (VO) = caption |
 |---|---|---|
-| 0–3 | Dua jalan bercabang: mahkota di kiri, mangkuk pertapa di kanan. | Para brahmana meramal: ia akan menjadi raja agung… atau guru agung. |
-| 3–10 | Gerbang istana tertutup, taman indah di dalam. | Raja Suddhodana ingin ia menjadi raja. Maka dibangunlah istana megah, jauh dari segala kesedihan. |
-| 10–17 | Bayi dalam gendongan Mahapajapati. | Ibunya wafat tujuh hari setelah ia lahir. Ia diasuh bibinya, Mahapajapati. |
-| 17–24 | Siddhartha muda dan Putri Yasodhara di taman berlampu. | Di usia enam belas, ia menikah dengan Putri Yasodhara. Hidupnya penuh musik, taman, dan kemewahan. |
-| 24–27 | Siddhartha menatap tembok istana. | Tapi ia mulai bertanya: apa yang ada di balik tembok ini? |
-| 27–30 | Kartu: *Bersambung · Eps 3: Empat Pemandangan* | *(musik saja)* |
+| M1 | Dua jalan bercabang: mahkota berkilau di kiri, mangkuk biksu bercahaya di kanan; kamera maju di antara keduanya. | Para ahli meramal: Siddhartha akan jadi raja besar… atau guru suci! |
+| M2 | Lentera kecil melayang pelan ke langit malam; lalu pagi, bibi Mahaprajapati mengayun bayi sambil tersenyum. | Sayang, ibunya meninggal tujuh hari setelah ia lahir. Ia diasuh bibinya, Mahaprajapati. |
+| M3 | Gerbang istana menutup; di dalam: air mancur, kupu-kupu, bunga bermekaran, penari dan musik. | Ayahnya ingin ia jadi raja, jadi dibangunlah istana indah tanpa kesedihan. |
+| M4 | Angsa jatuh terkena panah; Siddhartha kecil berlari, mencabut panah, mengelus angsa; angsa sembuh dan terbang. | Siddhartha anak yang penyayang. Ia merawat angsa yang terluka panah. |
+| M5 | Siddhartha dewasa dan Putri Yasodhara saling mengalungkan bunga; kelopak berjatuhan. | Usia enam belas, ia menikah dengan Putri Yasodhara. |
+| M6 | Siddhartha berdiri di atas tembok istana, angin meniup jubahnya, menatap kota di kejauhan. | Tapi Siddhartha penasaran… ada apa di luar tembok istana? |
+| M7 | Kartu: *Bersambung… · Eps 3: Empat Pemandangan · Follow biar nggak ketinggalan!* | *(musik saja)* |
+
+60 kata. Kisah angsa diambil dari cerita tradisi (menunjukkan sifat welas asih sejak kecil). Wafatnya ibu disampaikan lembut: lentera yang melayang, bukan adegan sedih.
+
+**Gerak lebih hidup (dibanding Eps 1):**
+- Tokoh tidak diam: bernapas, berkedip, kepala sedikit menoleh, rambut & kain bergoyang angin.
+- Kamera bergerak: maju/geser dengan lapisan depan–belakang bergerak beda kecepatan (efek 3D/parallax).
+- Suasana: kupu-kupu, burung, kelopak, lentera, cahaya berkilau.
+- Aksi tokoh: berlari, mengelus, angsa mengepak & terbang, saling mengalungkan bunga.
+- Pergantian adegan: sapuan & zoom (bukan sekadar memudar), diberi efek suara lembut dari paket Bonus SFX (whoosh, pop, kilau).
 
 ## Eps 3/8 — Empat Pemandangan
 
