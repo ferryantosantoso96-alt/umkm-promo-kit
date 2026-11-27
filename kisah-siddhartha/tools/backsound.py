@@ -1,7 +1,8 @@
 """Backsound Kisah Siddhartha, disintesis dari nol (gratis, bebas lisensi, tanpa kredit ElevenLabs).
 Mengikuti momen Eps 1: intro, Lumbini, 7 langkah (7 denting naik), Asita (melembut), Raja (sedikit tegang), bersambung.
 
-pakai: python3 tools/backsound.py <A|B|C> <keluar.wav> [durasi]
+pakai: python3 tools/backsound.py <A|B|C|D> <keluar.wav> [durasi] [momen.json]
+  momen.json (opsional): {"lumbini":4.45,"langkah":9.95,"asita":15.4,"raja":26.35,"akhir":30.1,"langkah_mulai":10.9,"langkah_jarak":.66}
   A = Kecapi Lumbini   (kecapi petik + pad hangat + mangkuk bernyanyi)
   B = Dongeng Ceria    (lonceng kecil + petikan bas + pad, lebih riang)
   C = Hening Meditasi  (dengung lembut + mangkuk bernyanyi + suling pelan)
@@ -14,6 +15,10 @@ SR = 48000
 GAYA = sys.argv[1].upper()
 OUT = sys.argv[2]
 DUR = float(sys.argv[3]) if len(sys.argv) > 3 else 30.0
+import json
+MOMEN = {'lumbini': 2.9, 'langkah': 8.8, 'asita': 14.6, 'raja': 23.8, 'akhir': 27.1, 'langkah_mulai': 9.2, 'langkah_jarak': .72}
+if len(sys.argv) > 4: MOMEN.update(json.load(open(sys.argv[4])))
+M = MOMEN
 N = int(SR * (DUR + 3))
 L = np.zeros(N); R = np.zeros(N)
 rng = np.random.default_rng(7)
@@ -103,9 +108,11 @@ AKOR = {  # bas, nada akor
     'D': (38, [62, 66, 69]), 'G': (43, [62, 67, 71]), 'A': (45, [61, 64, 69]),
     'Bm': (47, [62, 66, 71]), 'Em': (40, [64, 67, 71]), 'Dsus': (38, [62, 64, 69]),
 }
-URUT = [(0.0, 'Dsus'), (2.9, 'D'), (5.9, 'G'), (8.8, 'D'), (11.7, 'A'), (14.6, 'Bm'), (17.9, 'G'),
-        (21.0, 'D'), (23.8, 'Em'), (25.5, 'A'), (27.1, 'D')]
-LANGKAH = [9.2 + i * .72 for i in range(7)]          # 7 teratai mekar (sama dengan animasi)
+def _antara(a, b, f): return M[a] + (M[b] - M[a]) * f
+URUT = [(0.0, 'Dsus'), (M['lumbini'], 'D'), (_antara('lumbini', 'langkah', .5), 'G'), (M['langkah'], 'D'), (_antara('langkah', 'asita', .5), 'A'),
+        (M['asita'], 'Bm'), (_antara('asita', 'raja', 1 / 3), 'G'), (_antara('asita', 'raja', 2 / 3), 'D'), (M['raja'], 'Em'),
+        (_antara('raja', 'akhir', .5), 'A'), (M['akhir'], 'D')]
+LANGKAH = [M['langkah_mulai'] + i * M['langkah_jarak'] for i in range(7)]   # 7 teratai mekar (sama dengan animasi)
 NADA_LANGKAH = [74, 76, 78, 81, 83, 86, 88]          # D5 E5 F#5 A5 B5 D6 E6
 PENTA = [62, 64, 66, 69, 71, 74, 76, 78, 81]
 
@@ -116,11 +123,11 @@ def akor_di(t):
     return k
 
 def seksi(t):
-    if t < 2.9: return 'intro'
-    if 8.8 <= t < 14.6: return 'langkah'
-    if 14.6 <= t < 23.8: return 'asita'
-    if 23.8 <= t < 27.1: return 'raja'
-    if t >= 27.1: return 'akhir'
+    if t < M['lumbini']: return 'intro'
+    if M['langkah'] <= t < M['asita']: return 'langkah'
+    if M['asita'] <= t < M['raja']: return 'asita'
+    if M['raja'] <= t < M['akhir']: return 'raja'
+    if t >= M['akhir']: return 'akhir'
     return 'lumbini'
 
 # pad untuk tiap akor (semua gaya)
@@ -157,9 +164,9 @@ if GAYA in ('A', 'D'):
         tambah(kecapi(m, 2.4, terang=.9), t, pan=-.5 + (m - 74) / 14, gain=.95)
         tambah(lonceng(m + 12, 1.4), t, gain=.25)
     tambah(mangkuk(62, 8), 0.05, gain=1.0)
-    tambah(mangkuk(62, 6), 27.1, gain=.9)
+    tambah(mangkuk(62, 6), M['akhir'], gain=.9)
     for i, m in enumerate([81, 78, 76, 74]):               # melodi penutup kecil
-        tambah(kecapi(m, 2.4, terang=.8), 27.4 + i * .55, gain=.8)
+        tambah(kecapi(m, 2.4, terang=.8), M['akhir'] + .3 + i * .55, gain=.8)
 
 elif GAYA == 'B':
     beat = 60 / 84; t = 0.0; k = 0
@@ -177,19 +184,19 @@ elif GAYA == 'B':
         tambah(lonceng(m + 12, 1.8), t, pan=-.5 + (m - 74) / 14, gain=1.0)
         tambah(lonceng(m, 1.2), t, gain=.35)
     for i, m in enumerate([74, 78, 81, 86]):
-        tambah(lonceng(m + 12, 2.2), 27.3 + i * .32, gain=.8)
+        tambah(lonceng(m + 12, 2.2), M['akhir'] + .2 + i * .32, gain=.8)
 
 elif GAYA == 'C':
     tambah(dengung(38, DUR + 1), 0, gain=1.0)
-    for t in (0.05, 8.8, 14.6, 27.1):
-        tambah(mangkuk(62 if t != 14.6 else 57, 8), t, gain=1.0 if t in (0.05, 27.1) else .7)
+    for t in (0.05, M['langkah'], M['asita'], M['akhir']):
+        tambah(mangkuk(62 if t != M['asita'] else 57, 8), t, gain=1.0 if t in (0.05, M['akhir']) else .7)
     melodi = [(3.2, 69, 1.4), (4.8, 71, .8), (5.8, 74, 2.2), (15.2, 71, 1.6), (17.2, 69, 1.2), (18.6, 66, 2.6),
               (21.4, 64, 1.0), (22.6, 62, 1.8), (24.2, 64, 1.2), (25.6, 67, 1.4)]
     for t, m, d in melodi:
         tambah(suling(m + 12, d), t, pan=.15, gain=.9)
     for t, m in zip(LANGKAH, NADA_LANGKAH):
         tambah(lonceng(m + 12, 2.2), t, pan=-.5 + (m - 74) / 14, gain=.75)
-    tambah(suling(78, 1.0), 27.6, gain=.8); tambah(suling(74, 2.0), 28.5, gain=.8)
+    tambah(suling(78, 1.0), M['akhir'] + .5, gain=.8); tambah(suling(74, 2.0), M['akhir'] + 1.4, gain=.8)
 
 # ---------------- gema (reverb) & akhir ----------------
 def gema(x, panjang=2.6, waktu=1.1, seed=1):

@@ -20,7 +20,12 @@ Musik: latar lembut (suling/sitar/singing bowl), tanpa ketukan keras. SFX hanya 
 
 ---
 
-## Eps 1/8 — Pangeran Istimewa ✏️ *versi anak SD — menunggu persetujuan*
+## Eps 1/8 — Pangeran Istimewa ✅ *video jadi: `hasil/eps1-kisah-siddhartha-9x16.mp4`*
+
+**Produksi:** suara ElevenLabs **Kak Ceria** (`d15jrIAARvF899pDoC6T`), model `eleven_v4`, 1 take, 499 kredit, file `audio/vo-eps1.mp3`.
+Arahan emosi: pembuka [excited], Lumbini [warmly], tujuh langkah [curious]→[surprised], Asita [softly]/[warmly]/[sad], raja [dramatically].
+Backsound **B · Dongeng Ceria** (sintesis sendiri, gratis) disesuaikan ke waktu VO: `audio/backsound-B-eps1.wav` dari `audio/momen-eps1.json`.
+Durasi akhir 32,5 dtk (narasi 0,3–30,0 + kartu bersambung 30,1–32,5). Render: `node tools/render.js eps1.html hasil/eps1-kisah-siddhartha-9x16.mp4`.
 
 | Momen | Detik | Visual | Narasi (VO) = caption |
 |---|---|---|---|
