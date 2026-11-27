@@ -18,6 +18,13 @@ DUR = float(sys.argv[3]) if len(sys.argv) > 3 else 30.0
 import json
 MOMEN = {'lumbini': 2.9, 'langkah': 8.8, 'asita': 14.6, 'raja': 23.8, 'akhir': 27.1, 'langkah_mulai': 9.2, 'langkah_jarak': .72}
 if len(sys.argv) > 4: MOMEN.update(json.load(open(sys.argv[4])))
+# "bagian": urutan suasana bebas, mis. [[0,"intro"],[4.4,"asita"],[10.8,"lumbini"],...]
+#   intro = pembuka, lumbini = riang biasa, langkah = 7 denting naik, asita = lembut/sedih, raja = penasaran/tegang, akhir = penutup
+if 'bagian' not in MOMEN:
+    MOMEN['bagian'] = [[0, 'intro'], [MOMEN['lumbini'], 'lumbini'], [MOMEN['langkah'], 'langkah'], [MOMEN['asita'], 'asita'],
+                       [MOMEN['raja'], 'raja'], [MOMEN['akhir'], 'akhir']]
+BAGIAN = MOMEN['bagian']
+for s, k in reversed(BAGIAN): MOMEN[k] = s          # waktu kemunculan pertama tiap jenis
 M = MOMEN
 N = int(SR * (DUR + 3))
 L = np.zeros(N); R = np.zeros(N)
@@ -108,10 +115,12 @@ AKOR = {  # bas, nada akor
     'D': (38, [62, 66, 69]), 'G': (43, [62, 67, 71]), 'A': (45, [61, 64, 69]),
     'Bm': (47, [62, 66, 71]), 'Em': (40, [64, 67, 71]), 'Dsus': (38, [62, 64, 69]),
 }
-def _antara(a, b, f): return M[a] + (M[b] - M[a]) * f
-URUT = [(0.0, 'Dsus'), (M['lumbini'], 'D'), (_antara('lumbini', 'langkah', .5), 'G'), (M['langkah'], 'D'), (_antara('langkah', 'asita', .5), 'A'),
-        (M['asita'], 'Bm'), (_antara('asita', 'raja', 1 / 3), 'G'), (_antara('asita', 'raja', 2 / 3), 'D'), (M['raja'], 'Em'),
-        (_antara('raja', 'akhir', .5), 'A'), (M['akhir'], 'D')]
+AKOR_JENIS = {'intro': ['Dsus'], 'lumbini': ['D', 'G'], 'langkah': ['D', 'A'], 'asita': ['Bm', 'G', 'D'], 'raja': ['Em', 'A'], 'akhir': ['D']}
+URUT = []
+for i, (s, k) in enumerate(BAGIAN):
+    e = BAGIAN[i + 1][0] if i + 1 < len(BAGIAN) else DUR
+    ak = AKOR_JENIS[k]
+    for j, n in enumerate(ak): URUT.append((s + (e - s) * j / len(ak), n))
 LANGKAH = [M['langkah_mulai'] + i * M['langkah_jarak'] for i in range(7)]   # 7 teratai mekar (sama dengan animasi)
 NADA_LANGKAH = [74, 76, 78, 81, 83, 86, 88]          # D5 E5 F#5 A5 B5 D6 E6
 PENTA = [62, 64, 66, 69, 71, 74, 76, 78, 81]
@@ -123,12 +132,10 @@ def akor_di(t):
     return k
 
 def seksi(t):
-    if t < M['lumbini']: return 'intro'
-    if M['langkah'] <= t < M['asita']: return 'langkah'
-    if M['asita'] <= t < M['raja']: return 'asita'
-    if M['raja'] <= t < M['akhir']: return 'raja'
-    if t >= M['akhir']: return 'akhir'
-    return 'lumbini'
+    k = BAGIAN[0][1]
+    for s, n in BAGIAN:
+        if t >= s: k = n
+    return k
 
 # pad untuk tiap akor (semua gaya)
 for i, (s, n) in enumerate(URUT):

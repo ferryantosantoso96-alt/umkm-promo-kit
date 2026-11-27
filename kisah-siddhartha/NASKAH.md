@@ -42,14 +42,14 @@ Durasi akhir 32,5 dtk (narasi 0,3–30,0 + kartu bersambung 30,1–32,5). Render
 
 *Eps 2–8 di bawah masih draf awal. Akan ditulis ulang ke bahasa anak SD satu per satu setelah episode sebelumnya disetujui.*
 
-## Eps 2/8 — Istana Tanpa Duka ✏️ *versi anak SD — menunggu persetujuan*
+## Eps 2/8 — Istana Tanpa Duka ✅ *naskah disetujui · pratinjau animasi (tanpa suara narator): `hasil/eps2-pratinjau-animasi-9x16.mp4`*
 
 | Momen | Visual (gerak) | Narasi (VO) = caption |
 |---|---|---|
 | M1 | Dua jalan bercabang: mahkota berkilau di kiri, mangkuk biksu bercahaya di kanan; kamera maju di antara keduanya. | Para ahli meramal: Siddhartha akan jadi raja besar… atau guru suci! |
-| M2 | Lentera kecil melayang pelan ke langit malam; lalu pagi, bibi Mahaprajapati mengayun bayi sambil tersenyum. | Sayang, ibunya meninggal tujuh hari setelah ia lahir. Ia diasuh bibinya, Mahaprajapati. |
+| M2 | Lentera kecil melayang pelan ke langit malam; lalu pagi, bibi Mahaprajapati mengayun bayi sambil tersenyum. | Sayang, ibunya meninggal tujuh hari setelah ia lahir. Dia diasuh bibinya, Mahaprajapati. |
 | M3 | Gerbang istana menutup; di dalam: air mancur, kupu-kupu, bunga bermekaran, penari dan musik. | Ayahnya ingin ia jadi raja, jadi dibangunlah istana indah tanpa kesedihan. |
-| M4 | Angsa jatuh terkena panah; Siddhartha kecil berlari, mencabut panah, mengelus angsa; angsa sembuh dan terbang. | Siddhartha anak yang penyayang. Ia merawat angsa yang terluka panah. |
+| M4 | Angsa jatuh terkena panah; Siddhartha kecil berlari, mencabut panah, mengelus angsa; angsa sembuh dan terbang. | Siddhartha anak yang penyayang. Dia merawat angsa yang terluka panah. |
 | M5 | Siddhartha dewasa dan Putri Yasodhara saling mengalungkan bunga; kelopak berjatuhan. | Usia enam belas, ia menikah dengan Putri Yasodhara. |
 | M6 | Siddhartha berdiri di atas tembok istana, angin meniup jubahnya, menatap kota di kejauhan. | Tapi Siddhartha penasaran… ada apa di luar tembok istana? |
 | M7 | Kartu: *Bersambung… · Eps 3: Empat Pemandangan · Follow biar nggak ketinggalan!* | *(musik saja)* |

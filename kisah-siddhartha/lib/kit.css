@@ -1,0 +1,46 @@
+/* Kit bersama serial Kisah Siddhartha: panggung 1080x1920, label, caption, kartu, cek safe area. */
+@font-face{font-family:'Fredoka';font-weight:600;src:url(../vendor/fonts/fredoka-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Fredoka';font-weight:700;src:url(../vendor/fonts/fredoka-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:800;src:url(../vendor/fonts/nunito-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:900;src:url(../vendor/fonts/nunito-latin-900-normal.woff2) format('woff2')}
+:root{--tinta:#2A1608;--kunyit:#FFD54A;--safron:#FF7A2F;--safron-gelap:#A8410F}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0B0D1C}
+#stage{position:fixed;left:50%;top:50%;width:1080px;height:1920px;margin:-960px 0 0 -540px;overflow:hidden;background:#000;transform-origin:50% 50%}
+#sv{position:absolute;inset:0;width:1080px;height:1920px;display:block}
+
+/* SAFE AREA REELS: x 65–1015, y 270–1248. Semua teks di dalam kotak ini. */
+.lapis{position:absolute;left:65px;width:950px;text-align:center;pointer-events:none}
+#chip{top:292px;display:flex;justify-content:center;gap:12px;font-family:'Nunito';font-weight:900;font-size:34px;letter-spacing:.06em}
+#chip span{padding:10px 24px;border-radius:40px;background:rgba(42,22,8,.78);color:#FFF1D6}
+#chip span.eps{background:var(--safron);color:#fff}
+#lokasi{top:372px;font-family:'Fredoka';font-weight:700;font-size:44px;color:#fff;paint-order:stroke fill;-webkit-text-stroke:10px var(--tinta)}
+
+#judul{top:330px;line-height:.95}
+#judul .kecil{font-family:'Nunito';font-weight:900;font-size:46px;letter-spacing:.22em;color:#FFE9B8;margin-bottom:14px}
+#judul .besar{font-family:'Fredoka';font-weight:700;font-size:150px;color:var(--kunyit);paint-order:stroke fill;-webkit-text-stroke:20px var(--tinta);text-shadow:0 12px 0 var(--tinta)}
+#judul .eps{display:inline-block;margin-top:22px;font-family:'Nunito';font-weight:900;font-size:40px;padding:10px 28px;border-radius:40px;background:var(--safron);color:#fff}
+
+/* caption: zona y 1030–1230, lebar maks 830 px (aman dari tombol kanan) */
+#cap{position:absolute;left:125px;width:830px;top:1030px;height:200px}
+.cap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:center;gap:4px 0;
+  font-family:'Nunito';font-weight:900;font-size:92px;line-height:1.12;color:#fff;text-align:center;opacity:0;visibility:hidden}
+.w{display:inline-block;margin:0 .13em;padding:0 .04em;border-radius:22px;paint-order:stroke fill;-webkit-text-stroke:15px var(--tinta);text-shadow:0 7px 0 var(--tinta)}
+.w.kw{color:var(--kunyit)}
+.w.on{color:#fff;background:var(--safron);-webkit-text-stroke:0;text-shadow:none;box-shadow:0 0 0 10px var(--safron),0 16px 0 var(--safron-gelap)}
+
+#kartu{top:420px}
+#kartu .b1{font-family:'Fredoka';font-weight:700;font-size:132px;color:var(--kunyit);paint-order:stroke fill;-webkit-text-stroke:18px var(--tinta);text-shadow:0 12px 0 var(--tinta)}
+#kartu .b2{margin-top:56px;font-family:'Nunito';font-weight:900;font-size:40px;letter-spacing:.12em;color:#FFE9B8}
+#kartu .b3{margin-top:8px;font-family:'Fredoka';font-weight:700;font-size:86px;color:#fff;line-height:1}
+#kartu .b4{display:inline-block;margin-top:88px;font-family:'Nunito';font-weight:900;font-size:46px;padding:20px 40px;border-radius:60px;background:var(--safron);color:#fff;box-shadow:0 10px 0 var(--safron-gelap)}
+
+/* ?aman=1 */
+#aman{position:absolute;inset:0;display:none;pointer-events:none;font-family:'Nunito';font-weight:900;color:#fff}
+#aman.on{display:block}
+#aman .z{position:absolute;background:rgba(255,40,60,.33)}
+#aman .kotak{position:absolute;left:65px;top:270px;width:950px;height:978px;border:5px dashed #3DFF8A}
+#aman .ket{position:absolute;font-size:30px;background:rgba(0,0,0,.6);padding:6px 14px;border-radius:10px}
+#aman .ik{position:absolute;right:28px;width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.9)}
+#aman .baris{position:absolute;left:36px;height:30px;border-radius:15px;background:rgba(255,255,255,.85)}
+#aman .ui-atas{position:absolute;left:36px;top:70px;font-size:52px}
