@@ -5,6 +5,7 @@ pakai: python3 tools/backsound.py <A|B|C> <keluar.wav> [durasi]
   A = Kecapi Lumbini   (kecapi petik + pad hangat + mangkuk bernyanyi)
   B = Dongeng Ceria    (lonceng kecil + petikan bas + pad, lebih riang)
   C = Hening Meditasi  (dengung lembut + mangkuk bernyanyi + suling pelan)
+  D = Kecapi Riang     (seperti A, tempo lebih cepat + kendang kecil & shaker lembut, supaya tidak mengantuk)
 """
 import sys, wave
 import numpy as np
@@ -77,6 +78,20 @@ def suling(m, dur, a=.25):
     env = np.minimum(1, t / a) * np.where(t > dur, np.exp(-(t - dur) / .2), 1)
     return (s + napas) * env * 0.16
 
+def kendang(tinggi=False, dur=.35):
+    t = tt(dur)
+    if tinggi:   # "tak": ketukan tinggi pendek
+        s = rng.normal(0, 1, len(t)); s = s - np.convolve(s, np.ones(6) / 6, mode='same')
+        return (s * np.exp(-t * 60) * .5 + np.sin(2 * np.pi * 420 * t) * np.exp(-t * 30) * .6) * 0.35
+    f = 170 * np.exp(-t * 6) + 95      # "dung": nada turun
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    return np.sin(ph) * np.exp(-t * 9) * np.minimum(1, t / .002) * 0.6
+
+def shaker(dur=.12):
+    t = tt(dur); s = rng.normal(0, 1, len(t))
+    s = s - np.convolve(s, np.ones(4) / 4, mode='same')
+    return s * np.minimum(1, t / .015) * np.exp(-t * 35) * 0.09
+
 def dengung(m, dur):
     t = tt(dur); f = hz(m)
     s = np.sin(2 * np.pi * f * t) + .5 * np.sin(2 * np.pi * f * 1.5 * t) + .25 * np.sin(2 * np.pi * f * 2 * t)
@@ -112,15 +127,16 @@ def seksi(t):
 for i, (s, n) in enumerate(URUT):
     e = URUT[i + 1][0] if i + 1 < len(URUT) else DUR
     b, nada = AKOR[n]
-    g = {'A': .9, 'B': .7, 'C': 1.0}[GAYA] * (.75 if seksi(s) == 'asita' else 1)
+    g = {'A': .9, 'B': .7, 'C': 1.0, 'D': .85}[GAYA] * (.75 if seksi(s) == 'asita' else 1)
     for j, m in enumerate(nada):
         tambah(pad(m, e - s + .3), s, pan=(j - 1) * .4, gain=g)
     if GAYA != 'B':
         tambah(pad(b + 12, e - s + .3, a=2.2), s, gain=.55 * g)
 
-if GAYA == 'A':
-    # kecapi: arpeggio 72 BPM (seperdelapan = .4167 dtk), jarang saat narasi sedih
-    step = 60 / 72 / 2; t = .2; k = 0
+if GAYA in ('A', 'D'):
+    # kecapi: arpeggio (A 72 BPM, D 86 BPM), jarang saat narasi sedih
+    BPM = 86 if GAYA == 'D' else 72
+    step = 60 / BPM / 2; t = .2; k = 0
     while t < DUR - .3:
         sk = seksi(t); b, nada = AKOR[akor_di(t)]
         pola = [b + 24, nada[0] + 12, nada[1] + 12, nada[2] + 12, nada[1] + 12, nada[2] + 12, nada[0] + 12, nada[1] + 12]
@@ -130,6 +146,12 @@ if GAYA == 'A':
         if sk == 'raja': main = k % 2 == 0
         if main:
             tambah(kecapi(pola[k % 8] - 12, 2.0), t, pan=((k % 3) - 1) * .35, gain=.55 if sk == 'asita' else .7)
+        if GAYA == 'D' and sk in ('lumbini', 'langkah', 'akhir'):
+            if k % 4 == 0: tambah(kendang(), t, pan=-.15, gain=.9)
+            if k % 8 == 3 or k % 8 == 6: tambah(kendang(True), t, pan=.25, gain=.8)
+            tambah(shaker(), t, pan=.4, gain=1.0 if k % 2 else .6)
+        if GAYA == 'D' and sk == 'raja' and k % 4 == 0:
+            tambah(kendang(), t, gain=.6)
         t += step; k += 1
     for t, m in zip(LANGKAH, NADA_LANGKAH):
         tambah(kecapi(m, 2.4, terang=.9), t, pan=-.5 + (m - 74) / 14, gain=.95)
