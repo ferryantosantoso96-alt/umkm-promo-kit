@@ -1,7 +1,7 @@
 # Kisah Siddhartha Gautama — naskah serial Reels
 
-**Format:** 7 episode bersambung, masing-masing ±30 detik, 9:16 (1080×1920), 30 fps.
-**Nada:** tenang, hangat, penuh hormat. Narasi pelan (±2 kata/detik) dengan jeda napas.
+**Format:** 8 episode bersambung (sampai Buddha wafat), masing-masing ±30 detik, 9:16 (1080×1920), 30 fps.
+**Penonton:** awam, anak usia SD. **Nada:** tenang, hangat, penuh hormat, bahasa sederhana. Narasi pelan (±2 kata/detik) dengan jeda napas.
 **Sumber kisah:** tradisi riwayat hidup Buddha (Nidānakathā, Sutta Nipāta, Majjhima Nikāya, Lalitavistara).
 Bagian yang bersifat legenda ditandai "dikisahkan". Relief Lalitavistara di Borobudur bisa jadi acuan visual.
 
@@ -11,7 +11,7 @@ Bagian yang bersifat legenda ditandai "dikisahkan". Relief Lalitavistara di Boro
 
 | Detik | Bagian | Isi |
 |---|---|---|
-| 0–3 | **Hook** | satu kalimat yang membuat orang berhenti menggulir + label "Eps X/7" |
+| 0–3 | **Hook** | satu kalimat yang membuat orang berhenti menggulir + label "Eps X/8" |
 | 3–24 | **Kisah** | 3 adegan pendek, satu peristiwa per adegan |
 | 24–27 | **Gantungan** | pertanyaan / momen yang belum selesai |
 | 27–30 | **Kartu bersambung** | "Bersambung · Eps berikutnya: …" + ajakan follow |
@@ -20,18 +20,24 @@ Musik: latar lembut (suling/sitar/singing bowl), tanpa ketukan keras. SFX hanya 
 
 ---
 
-## Eps 1/7 — Kelahiran Sang Pangeran
+## Eps 1/8 — Pangeran Istimewa ✏️ *versi anak SD — menunggu persetujuan*
 
-| Detik | Visual | Narasi (VO) |
-|---|---|---|
-| 0–3 | Langit fajar, kelopak teratai emas berjatuhan. Label: *KISAH SIDDHARTHA · Eps 1/7* | Lebih dari 2.500 tahun lalu, lahir seorang anak yang kelak mengubah dunia. |
-| 3–10 | Taman Lumbini, pohon sala berbunga. Ratu Mahamaya berdiri memegang dahan. | Di Taman Lumbini, di bawah pohon sala yang sedang berbunga, Ratu Mahamaya melahirkan seorang pangeran: Siddhartha. |
-| 10–17 | Bayi melangkah, di tiap jejak muncul teratai (7 kali). | Dikisahkan, bayi itu melangkah tujuh langkah, dan teratai mekar di setiap jejaknya. |
-| 17–24 | Pertapa tua Asita memandang bayi, air mata menetes. | Pertapa Asita menatapnya, lalu menangis: anak ini akan menjadi Buddha, tetapi ia tak akan sempat menyaksikannya. |
-| 24–27 | Raja Suddhodana memandang jauh, wajah serius. | Namun sang raja punya rencana lain… |
-| 27–30 | Kartu: *Bersambung · Eps 2: Istana Tanpa Duka* | *(musik saja)* |
+| Momen | Detik | Visual | Narasi (VO) = caption |
+|---|---|---|---|
+| M1 | 0,0–2,9 | Fajar, matahari terbit, teratai besar, kelopak berjatuhan. Judul *KISAH SIDDHARTHA* | Dulu sekali, lahirlah seorang pangeran yang istimewa. |
+| M2 | 2,9–8,8 | Taman Lumbini, pohon sala berbunga. Ratu Mahamaya memegang dahan. | Namanya Siddhartha. Dia lahir dari Ratu Mahamaya, di taman bunga Lumbini. |
+| M3 | 8,8–14,6 | Bayi berjalan, di tiap langkah teratai mekar (7 kali). | Konon, bayi itu berjalan tujuh langkah, dan teratai mekar di setiap langkahnya! |
+| M4–M5 | 14,6–23,8 | Pertapa tua Asita menggendong bayi, air mata menetes. | Pertapa bijak bernama Asita datang. "Anak ini kelak menjadi Buddha, guru yang sangat bijaksana!" Asita menangis, karena ia tak akan sempat melihatnya. |
+| M6 | 23,8–27,1 | Raja Suddhodana menoleh, wajah berpikir. | Tapi ayahnya, Raja Suddhodana, punya rencana lain… |
+| M7 | 27,1–30,0 | Kartu: *Bersambung… · Eps 2: Istana Tanpa Duka · Follow biar nggak ketinggalan!* | *(musik saja)* |
 
-## Eps 2/7 — Istana Tanpa Duka
+59 kata, kalimat pendek, kata sulit dihindari. Nama tokoh & tempat diberi warna kuning di caption supaya anak mudah mengingat.
+
+---
+
+*Eps 2–8 di bawah masih draf awal. Akan ditulis ulang ke bahasa anak SD satu per satu setelah episode sebelumnya disetujui.*
+
+## Eps 2/8 — Istana Tanpa Duka
 
 | Detik | Visual | Narasi (VO) |
 |---|---|---|
@@ -42,7 +48,7 @@ Musik: latar lembut (suling/sitar/singing bowl), tanpa ketukan keras. SFX hanya 
 | 24–27 | Siddhartha menatap tembok istana. | Tapi ia mulai bertanya: apa yang ada di balik tembok ini? |
 | 27–30 | Kartu: *Bersambung · Eps 3: Empat Pemandangan* | *(musik saja)* |
 
-## Eps 3/7 — Empat Pemandangan
+## Eps 3/8 — Empat Pemandangan
 
 | Detik | Visual | Narasi (VO) |
 |---|---|---|
@@ -53,7 +59,7 @@ Musik: latar lembut (suling/sitar/singing bowl), tanpa ketukan keras. SFX hanya 
 | 24–27 | Pertapa berjubah sederhana, wajah teduh, cahaya lembut. | Lalu ia melihat sosok keempat: seorang pertapa yang wajahnya begitu damai. |
 | 27–30 | Kartu: *Bersambung · Eps 4: Pelepasan Agung* | *(musik saja)* |
 
-## Eps 4/7 — Pelepasan Agung
+## Eps 4/8 — Pelepasan Agung
 
 | Detik | Visual | Narasi (VO) |
 |---|---|---|
@@ -64,7 +70,7 @@ Musik: latar lembut (suling/sitar/singing bowl), tanpa ketukan keras. SFX hanya 
 | 24–27 | Siddhartha berjalan sendirian menuju hutan. | Ia bukan lagi pangeran. Ia pencari kebenaran. Tapi jalan di depannya sangat berat… |
 | 27–30 | Kartu: *Bersambung · Eps 5: Jalan Tengah* | *(musik saja)* |
 
-## Eps 5/7 — Jalan Tengah
+## Eps 5/8 — Jalan Tengah
 
 | Detik | Visual | Narasi (VO) |
 |---|---|---|
@@ -75,7 +81,7 @@ Musik: latar lembut (suling/sitar/singing bowl), tanpa ketukan keras. SFX hanya 
 | 24–27 | Ia makan kembali; lima pertapa berbalik pergi. | Ia mulai makan lagi. Kelima temannya kecewa dan meninggalkannya. Sendirian, ia berjalan menuju sebatang pohon… |
 | 27–30 | Kartu: *Bersambung · Eps 6: Malam Pencerahan* | *(musik saja)* |
 
-## Eps 6/7 — Malam Pencerahan
+## Eps 6/8 — Malam Pencerahan
 
 | Detik | Visual | Narasi (VO) |
 |---|---|---|
@@ -84,9 +90,9 @@ Musik: latar lembut (suling/sitar/singing bowl), tanpa ketukan keras. SFX hanya 
 | 10–17 | Badai, bayangan pasukan Mara, lalu sosok-sosok penggoda; ia tetap diam. | Mara datang menggoda dengan badai, pasukan menakutkan, dan bujukan indah. Ia tetap tenang. |
 | 17–24 | Tangan kanan menyentuh tanah; cahaya menyebar, bayangan Mara lenyap. | Ia menyentuh bumi sebagai saksi. Mara pun sirna. |
 | 24–27 | Fajar purnama, cahaya keemasan di sekeliling pohon Bodhi. | Saat purnama Waisak, di usia tiga puluh lima, Siddhartha menjadi Buddha, Yang Tercerahkan. |
-| 27–30 | Kartu: *Bersambung · Eps 7 (terakhir): Roda Dharma* | Lalu, kepada siapa ia akan mengajar? |
+| 27–30 | Kartu: *Bersambung · Eps 7: Roda Dharma* | Lalu, kepada siapa ia akan mengajar? |
 
-## Eps 7/7 — Roda Dharma Berputar
+## Eps 7/8 — Roda Dharma Berputar
 
 | Detik | Visual | Narasi (VO) |
 |---|---|---|
@@ -94,7 +100,19 @@ Musik: latar lembut (suling/sitar/singing bowl), tanpa ketukan keras. SFX hanya 
 | 3–9 | Taman Rusa Isipatana (dekat Benares), rusa-rusa, lima pertapa berdiri menyambut. | Di Taman Rusa Isipatana, mereka terpukau oleh ketenangannya. |
 | 9–19 | Empat ikon muncul satu per satu, lalu roda berjari delapan. | Buddha mengajarkan Empat Kebenaran Mulia: ada dukkha, ada sebabnya, dukkha dapat berakhir, dan ada jalannya, yaitu Jalan Mulia Berunsur Delapan. |
 | 19–24 | Kondañña tersenyum; roda Dharma mulai berputar. | Kondañña menjadi yang pertama memahami. Roda Dharma pun mulai berputar. |
-| 24–30 | Ajaran menyebar seperti cahaya; kartu penutup: *Tamat · Semoga semua makhluk berbahagia* | Selama 45 tahun Buddha mengajar, dan ajarannya hidup hingga hari ini. Semoga semua makhluk berbahagia. |
+| 24–27 | Ajaran menyebar seperti cahaya ke desa-desa. | Sejak itu, Buddha berkeliling mengajar selama 45 tahun… |
+| 27–30 | Kartu: *Bersambung · Eps 8 (terakhir): Hari Terakhir Sang Buddha* | *(musik saja)* |
+
+
+## Eps 8/8 — Hari Terakhir Sang Buddha (draf)
+
+| Detik | Visual | Narasi (VO) |
+|---|---|---|
+| 0–3 | Buddha tua berjalan pelan bersama murid-murid. | Setelah 45 tahun mengajar, Buddha kini berusia 80 tahun. |
+| 3–10 | Hutan sala di Kusinara; Buddha berbaring miring di antara dua pohon sala. | Di Kusinara, ia berbaring di antara dua pohon sala. Bunga-bunga berguguran di sekelilingnya. |
+| 10–17 | Ananda menangis; Buddha menenangkannya. | Muridnya, Ananda, menangis sedih. Buddha berkata, semua yang ada pasti berubah. |
+| 17–24 | Para murid duduk tenang mendengarkan. | Pesan terakhirnya: "Berjuanglah dengan tekun." |
+| 24–30 | Cahaya lembut, pohon sala, kartu penutup: *Tamat · Semoga semua makhluk berbahagia* | Buddha wafat dengan damai, tapi ajarannya tetap hidup sampai hari ini. Semoga semua makhluk berbahagia. |
 
 ---
 
@@ -106,7 +124,7 @@ Mengikuti pedoman umum iklan Reels Meta: kosongkan **14% atas, 35% bawah, 6% kir
 y    0 ┌──────────────────────────┐
        │  (ikon Reels / kamera)   │  ← latar saja, tanpa teks
 y  270 ├──────────────────────────┤
-       │  label "Eps X/7"         │  y 300–400
+       │  label "Eps X/8"         │  y 300–400
        │                          │
        │  VISUAL UTAMA / TOKOH    │  y 420–1000 (wajah & tangan di sini)
        │                          │

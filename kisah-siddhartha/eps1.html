@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eps 1 · Kisah Siddhartha</title>
+<script src="vendor/gsap.min.js"></script>
+<style>
+@font-face{font-family:'Fredoka';font-weight:600;src:url(vendor/fonts/fredoka-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Fredoka';font-weight:700;src:url(vendor/fonts/fredoka-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:800;src:url(vendor/fonts/nunito-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:900;src:url(vendor/fonts/nunito-latin-900-normal.woff2) format('woff2')}
+:root{
+  --tinta:#2A1608;      /* garis tepi teks */
+  --kunyit:#FFD54A;     /* nama tokoh & tempat */
+  --safron:#FF7A2F;     /* kata yang sedang diucapkan */
+  --safron-gelap:#A8410F;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0B0D1C}
+#stage{position:fixed;left:50%;top:50%;width:1080px;height:1920px;margin:-960px 0 0 -540px;overflow:hidden;background:#000;transform-origin:50% 50%}
+#sv{position:absolute;inset:0;width:1080px;height:1920px;display:block}
+
+/* ---------- SAFE AREA REELS: x 65–1015, y 270–1248. Semua teks di dalam kotak ini. ---------- */
+.lapis{position:absolute;left:65px;width:950px;text-align:center;pointer-events:none}
+
+/* label serial (atas, di bawah ikon Reels) */
+#chip{top:292px;display:flex;justify-content:center;gap:12px;font-family:'Nunito';font-weight:900;font-size:34px;letter-spacing:.06em}
+#chip span{padding:10px 24px;border-radius:40px;background:rgba(42,22,8,.78);color:#FFF1D6}
+#chip span.eps{background:var(--safron);color:#fff}
+#lokasi{top:372px;font-family:'Fredoka';font-weight:700;font-size:44px;color:#fff;paint-order:stroke fill;-webkit-text-stroke:10px var(--tinta)}
+
+/* judul pembuka (M1) */
+#judul{top:330px;line-height:.95}
+#judul .kecil{font-family:'Nunito';font-weight:900;font-size:46px;letter-spacing:.22em;color:#FFE9B8;margin-bottom:14px}
+#judul .besar{font-family:'Fredoka';font-weight:700;font-size:150px;color:var(--kunyit);paint-order:stroke fill;-webkit-text-stroke:20px var(--tinta);
+  text-shadow:0 12px 0 var(--tinta)}
+#judul .eps{display:inline-block;margin-top:22px;font-family:'Nunito';font-weight:900;font-size:40px;padding:10px 28px;border-radius:40px;background:var(--safron);color:#fff}
+
+/* CAPTION: zona y 1030–1230 (tengah 1130), lebar maks 830 px supaya aman dari tombol kanan */
+#cap{position:absolute;left:125px;width:830px;top:1030px;height:200px}
+.cap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:center;gap:4px 0;
+  font-family:'Nunito';font-weight:900;font-size:92px;line-height:1.12;color:#fff;text-align:center;opacity:0;visibility:hidden}
+.w{display:inline-block;margin:0 .13em;padding:0 .04em;border-radius:22px;paint-order:stroke fill;-webkit-text-stroke:15px var(--tinta);
+  text-shadow:0 7px 0 var(--tinta)}
+.w.kw{color:var(--kunyit)}
+.w.on{color:#fff;background:var(--safron);-webkit-text-stroke:0;text-shadow:none;box-shadow:0 0 0 10px var(--safron),0 16px 0 var(--safron-gelap)}
+
+/* kartu bersambung (M7) */
+#kartu{top:420px}
+#kartu .b1{font-family:'Fredoka';font-weight:700;font-size:132px;color:var(--kunyit);paint-order:stroke fill;-webkit-text-stroke:18px var(--tinta);text-shadow:0 12px 0 var(--tinta)}
+#kartu .b2{margin-top:56px;font-family:'Nunito';font-weight:900;font-size:40px;letter-spacing:.12em;color:#FFE9B8}
+#kartu .b3{margin-top:8px;font-family:'Fredoka';font-weight:700;font-size:86px;color:#fff;line-height:1}
+#kartu .b4{display:inline-block;margin-top:88px;font-family:'Nunito';font-weight:900;font-size:46px;padding:20px 40px;border-radius:60px;background:var(--safron);color:#fff;box-shadow:0 10px 0 var(--safron-gelap)}
+
+/* ---------- ?aman=1 : tampilkan zona aman + tiruan tombol Reels ---------- */
+#aman{position:absolute;inset:0;display:none;pointer-events:none;font-family:'Nunito';font-weight:900;color:#fff}
+#aman.on{display:block}
+#aman .z{position:absolute;background:rgba(255,40,60,.33)}
+#aman .kotak{position:absolute;left:65px;top:270px;width:950px;height:978px;border:5px dashed #3DFF8A}
+#aman .ket{position:absolute;font-size:30px;background:rgba(0,0,0,.6);padding:6px 14px;border-radius:10px}
+#aman .ik{position:absolute;right:28px;width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.9)}
+#aman .baris{position:absolute;left:36px;height:30px;border-radius:15px;background:rgba(255,255,255,.85)}
+#aman .ui-atas{position:absolute;left:36px;top:70px;font-size:52px}
+</style>
+</head>
+<body>
+<div id="stage">
+<svg id="sv" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="gFajar" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2B1B4D"/><stop offset=".38" stop-color="#9C3F6E"/><stop offset=".55" stop-color="#F07F5E"/><stop offset=".68" stop-color="#FFC170"/><stop offset="1" stop-color="#FFE3A3"/>
+  </linearGradient>
+  <radialGradient id="gMatahari" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#FFF6D6"/><stop offset=".45" stop-color="#FFE08A" stop-opacity=".9"/><stop offset="1" stop-color="#FFB45C" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="gKelopak" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFE3EC"/><stop offset=".55" stop-color="#FF9DBA"/><stop offset="1" stop-color="#E0517F"/>
+  </linearGradient>
+  <linearGradient id="gSiang" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#9ED8F0"/><stop offset=".6" stop-color="#DDF2F0"/><stop offset="1" stop-color="#FFF1CF"/>
+  </linearGradient>
+  <radialGradient id="gSinar" cx=".5" cy=".45" r=".7">
+    <stop offset="0" stop-color="#FFFBEA"/><stop offset=".45" stop-color="#FFE8B0"/><stop offset="1" stop-color="#F2B66E"/>
+  </radialGradient>
+  <radialGradient id="gHalo" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#FFF7C2" stop-opacity=".95"/><stop offset=".6" stop-color="#FFE07A" stop-opacity=".45"/><stop offset="1" stop-color="#FFD24A" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="gDinding" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#F6DEAE"/><stop offset="1" stop-color="#E2B474"/>
+  </linearGradient>
+  <linearGradient id="gSenja" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2D2150"/><stop offset=".6" stop-color="#6C3F72"/><stop offset="1" stop-color="#A65A6E"/>
+  </linearGradient>
+  <linearGradient id="gJendelaSenja" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FF9F6B"/><stop offset="1" stop-color="#FFD58A"/>
+  </linearGradient>
+  <radialGradient id="gKartu" cx=".5" cy=".38" r=".75">
+    <stop offset="0" stop-color="#8A4A26"/><stop offset=".6" stop-color="#4E2716"/><stop offset="1" stop-color="#2A140B"/>
+  </radialGradient>
+  <!-- teratai, dipakai ulang -->
+  <g id="teratai">
+    <ellipse cx="0" cy="-40" rx="34" ry="78" fill="url(#gKelopak)" transform="rotate(-62)"/>
+    <ellipse cx="0" cy="-40" rx="34" ry="78" fill="url(#gKelopak)" transform="rotate(62)"/>
+    <ellipse cx="0" cy="-42" rx="36" ry="82" fill="url(#gKelopak)" transform="rotate(-32)"/>
+    <ellipse cx="0" cy="-42" rx="36" ry="82" fill="url(#gKelopak)" transform="rotate(32)"/>
+    <ellipse cx="0" cy="-48" rx="38" ry="88" fill="url(#gKelopak)"/>
+    <ellipse cx="0" cy="6" rx="96" ry="22" fill="#4E9A5B"/>
+    <circle cx="0" cy="-22" r="14" fill="#FFD54A"/>
+  </g>
+</defs>
+
+<!-- ================= M1 · FAJAR ================= -->
+<g id="s1">
+  <rect width="1080" height="1920" fill="url(#gFajar)"/>
+  <circle id="matahari" cx="540" cy="1080" r="420" fill="url(#gMatahari)"/>
+  <circle cx="540" cy="1080" r="150" fill="#FFF2C4"/>
+  <path d="M0 1120 Q180 1010 380 1090 T760 1060 T1080 1100 V1920 H0Z" fill="#9A4A63"/>
+  <path d="M0 1210 Q260 1130 540 1190 T1080 1180 V1920 H0Z" fill="#6E2F55"/>
+  <rect y="1300" width="1080" height="620" fill="#4A2142"/>
+  <g stroke="#FFC9A0" stroke-width="8" stroke-linecap="round" opacity=".35"><path d="M380 1360 H700"/><path d="M300 1440 H520 M600 1440 H780"/><path d="M420 1530 H660"/><path d="M200 1640 H380 M700 1640 H880"/></g>
+  <g id="terataiBesar" transform="translate(540 1010) scale(2.1)"><use href="#teratai"/></g>
+  <g id="hujanKelopak" fill="#FFB3C9" opacity=".9">
+    <ellipse cx="120" cy="300" rx="14" ry="22" transform="rotate(30 120 300)"/>
+    <ellipse cx="300" cy="180" rx="12" ry="19" transform="rotate(-20 300 180)"/>
+    <ellipse cx="860" cy="260" rx="14" ry="22" transform="rotate(50 860 260)"/>
+    <ellipse cx="980" cy="520" rx="11" ry="18" transform="rotate(10 980 520)"/>
+    <ellipse cx="200" cy="640" rx="13" ry="20" transform="rotate(-40 200 640)"/>
+    <ellipse cx="760" cy="620" rx="12" ry="19" transform="rotate(25 760 620)"/>
+    <ellipse cx="460" cy="120" rx="13" ry="21" transform="rotate(-10 460 120)"/>
+    <ellipse cx="640" cy="420" rx="10" ry="16" transform="rotate(40 640 420)"/>
+  </g>
+</g>
+
+<!-- ================= M2 · TAMAN LUMBINI ================= -->
+<g id="s2" opacity="0">
+  <rect width="1080" height="1920" fill="url(#gSiang)"/>
+  <circle cx="900" cy="330" r="200" fill="#FFF7D6" opacity=".8"/>
+  <path d="M0 900 Q250 800 520 880 T1080 860 V1920 H0Z" fill="#B8DDA6"/>
+  <path d="M0 1000 Q300 950 600 1000 T1080 990 V1920 H0Z" fill="#7DBA6A"/>
+  <path d="M440 1920 Q520 1300 700 1010 L760 1010 Q640 1400 700 1920Z" fill="#E8D6A2" opacity=".75"/>
+  <!-- pohon sala -->
+  <g id="pohonSala">
+    <path d="M250 1020 Q300 800 290 560 L350 560 Q345 800 330 1020Z" fill="#7A4A2B"/>
+    <path d="M325 640 Q470 560 640 548" stroke="#7A4A2B" stroke-width="30" fill="none" stroke-linecap="round"/>
+    <g fill="#4E9A5B">
+      <circle cx="200" cy="470" r="150"/><circle cx="360" cy="380" r="170"/><circle cx="120" cy="300" r="130"/>
+      <circle cx="300" cy="240" r="140"/><circle cx="480" cy="470" r="120"/>
+    </g>
+    <g fill="#62B06C"><circle cx="250" cy="420" r="110"/><circle cx="400" cy="320" r="100"/><circle cx="170" cy="260" r="80"/></g>
+    <g fill="#F7A3B9"><circle cx="160" cy="420" r="16"/><circle cx="330" cy="300" r="15"/><circle cx="440" cy="430" r="17"/><circle cx="250" cy="520" r="14"/>
+      <circle cx="390" cy="210" r="14"/><circle cx="90" cy="330" r="13"/><circle cx="520" cy="520" r="14"/></g>
+    <g fill="#FFD27A"><circle cx="210" cy="350" r="12"/><circle cx="370" cy="470" r="13"/><circle cx="280" cy="170" r="11"/><circle cx="470" cy="360" r="12"/></g>
+    <g fill="#F7A3B9"><circle cx="560" cy="530" r="16"/><circle cx="610" cy="560" r="13"/><circle cx="520" cy="570" r="12"/></g>
+  </g>
+  <!-- Ratu Mahamaya -->
+  <g id="ratu">
+    <path d="M760 1012 L620 1012 Q640 800 690 690 L800 690 Q850 800 880 1012Z" fill="#C8372D"/>
+    <path d="M640 960 L870 960 L880 1012 L620 1012Z" fill="#F2B33D"/>
+    <path d="M745 690 L760 1012" stroke="#F2B33D" stroke-width="14"/>
+    <path d="M690 690 Q640 790 690 900 Q720 820 760 700Z" fill="#F7A3B9" opacity=".9"/>
+    <!-- lengan kanan terangkat ke dahan -->
+    <path d="M705 700 Q660 640 640 566" stroke="#E5AE84" stroke-width="30" fill="none" stroke-linecap="round"/>
+    <circle cx="638" cy="556" r="20" fill="#E5AE84"/>
+    <circle cx="640" cy="590" r="8" fill="#F2B33D"/>
+    <!-- lengan kiri ke bawah -->
+    <path d="M800 706 Q840 780 822 860" stroke="#E5AE84" stroke-width="28" fill="none" stroke-linecap="round"/>
+    <circle cx="822" cy="866" r="17" fill="#E5AE84"/>
+    <rect x="730" y="636" width="34" height="60" rx="14" fill="#E5AE84"/>
+    <path d="M712 690 Q747 712 782 690" stroke="#F2B33D" stroke-width="10" fill="none"/>
+    <!-- kepala -->
+    <circle cx="790" cy="500" r="40" fill="#1E1210"/>
+    <circle cx="747" cy="580" r="66" fill="#E5AE84"/>
+    <path d="M681 572 Q690 508 747 506 Q808 506 814 566 Q790 534 747 534 Q700 536 681 572Z" fill="#1E1210"/>
+    <path d="M708 512 L722 470 L736 500 L747 458 L758 500 L772 470 L786 512Z" fill="#F2B33D"/>
+    <path d="M720 586 Q728 594 736 586" stroke="#3A1F14" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M758 586 Q766 594 774 586" stroke="#3A1F14" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="713" cy="606" r="10" fill="#F08A80" opacity=".55"/><circle cx="782" cy="606" r="10" fill="#F08A80" opacity=".55"/>
+    <path d="M736 614 Q747 622 758 614" stroke="#9A3A2A" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="747" cy="548" r="5" fill="#C8372D"/>
+    <circle cx="682" cy="602" r="7" fill="#F2B33D"/><circle cx="812" cy="602" r="7" fill="#F2B33D"/>
+  </g>
+  <g fill="#5E9E5A"><path d="M0 1560 q40 -90 80 0 q40 -110 80 0 q40 -80 80 0 q40 -120 80 0 q40 -90 80 0 q40 -110 80 0 q40 -80 80 0 q40 -120 80 0 q40 -90 80 0 q40 -110 80 0 q40 -80 80 0 q40 -120 80 0 q40 -90 80 0 q40 -110 80 0 V1920 H0Z"/></g>
+  <g fill="#F7A3B9"><circle cx="160" cy="1500" r="26"/><circle cx="220" cy="1540" r="20"/><circle cx="880" cy="1480" r="26"/><circle cx="940" cy="1530" r="20"/><circle cx="560" cy="1600" r="22"/></g>
+  <g fill="#F7A3B9"><circle cx="120" cy="1150" r="22"/><circle cx="170" cy="1185" r="18"/><circle cx="940" cy="1130" r="22"/><circle cx="990" cy="1170" r="16"/></g>
+  <g fill="#FFD27A"><circle cx="90" cy="1190" r="14"/><circle cx="960" cy="1185" r="14"/></g>
+</g>
+
+<!-- ================= M3 · TUJUH LANGKAH ================= -->
+<g id="s3" opacity="0">
+  <rect width="1080" height="1920" fill="url(#gSinar)"/>
+  <g opacity=".22" fill="#FFFFFF">
+    <path d="M540 560 L380 0 H460Z"/><path d="M540 560 L620 0 H700Z"/><path d="M540 560 L0 120 V220Z"/><path d="M540 560 L1080 120 V220Z"/><path d="M540 560 L120 0 H220Z"/><path d="M540 560 L860 0 H960Z"/>
+  </g>
+  <path d="M0 1010 Q540 930 1080 1010 V1920 H0Z" fill="#8CC48A"/>
+  <path d="M0 1080 Q540 1030 1080 1080 V1920 H0Z" fill="#74B26E"/>
+  <g id="langkah">
+    <g class="tl" transform="translate(130 1000) scale(.72)"><use href="#teratai"/></g>
+    <g class="tl" transform="translate(260 985) scale(.72)"><use href="#teratai"/></g>
+    <g class="tl" transform="translate(395 975) scale(.72)"><use href="#teratai"/></g>
+    <g class="tl" transform="translate(540 970) scale(.72)"><use href="#teratai"/></g>
+    <g class="tl" transform="translate(685 975) scale(.72)"><use href="#teratai"/></g>
+    <g class="tl" transform="translate(820 985) scale(.72)"><use href="#teratai"/></g>
+    <g class="tl" transform="translate(950 1000) scale(.72)"><use href="#teratai"/></g>
+  </g>
+  <!-- bayi Siddhartha: titik (0,0) = telapak kaki -->
+  <g transform="translate(0 960)"><g id="bayi"><g id="bayiLoncat">
+    <g transform="scale(1.45)">
+      <circle cx="0" cy="-160" r="96" fill="url(#gHalo)"/>
+      <rect x="-14" y="-62" width="12" height="56" rx="6" fill="#E9B48A"/>
+      <rect x="4" y="-62" width="12" height="56" rx="6" fill="#E9B48A"/>
+      <path d="M-40 -120 Q0 -134 40 -120 L46 -58 Q0 -44 -46 -58Z" fill="#FFFFFF"/>
+      <path d="M-46 -76 Q0 -64 46 -76" stroke="#F2B33D" stroke-width="5" fill="none"/>
+      <path d="M28 -116 Q52 -150 50 -196" stroke="#E9B48A" stroke-width="13" fill="none" stroke-linecap="round"/>
+      <circle cx="50" cy="-200" r="8" fill="#E9B48A"/>
+      <path d="M-28 -114 Q-44 -96 -44 -74" stroke="#E9B48A" stroke-width="13" fill="none" stroke-linecap="round"/>
+      <circle cx="0" cy="-158" r="44" fill="#E9B48A"/>
+      <circle cx="0" cy="-206" r="14" fill="#2A1A12"/>
+      <path d="M-40 -168 Q-30 -204 0 -204 Q30 -204 40 -168 Q20 -186 0 -186 Q-20 -186 -40 -168Z" fill="#2A1A12"/>
+      <circle cx="-15" cy="-158" r="5" fill="#2A1A12"/><circle cx="15" cy="-158" r="5" fill="#2A1A12"/>
+      <circle cx="-25" cy="-144" r="7" fill="#F08A80" opacity=".55"/><circle cx="25" cy="-144" r="7" fill="#F08A80" opacity=".55"/>
+      <path d="M-9 -140 Q0 -132 9 -140" stroke="#9A3A2A" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </g>
+  </g></g></g>
+  <g fill="#5E9E5A"><path d="M0 1500 q40 -90 80 0 q40 -110 80 0 q40 -80 80 0 q40 -120 80 0 q40 -90 80 0 q40 -110 80 0 q40 -80 80 0 q40 -120 80 0 q40 -90 80 0 q40 -110 80 0 q40 -80 80 0 q40 -120 80 0 q40 -90 80 0 q40 -110 80 0 V1920 H0Z"/></g>
+  <g transform="translate(180 1640) scale(.9)"><use href="#teratai"/></g><g transform="translate(900 1600) scale(.8)"><use href="#teratai"/></g>
+</g>
+
+<!-- ================= M4–M5 · PERTAPA ASITA ================= -->
+<g id="s4" opacity="0">
+  <rect width="1080" height="1920" fill="url(#gDinding)"/>
+  <path d="M300 1000 V470 Q540 250 780 470 V1000Z" fill="#BFE3EE"/>
+  <path d="M300 1000 V470 Q540 250 780 470 V1000" stroke="#B57A3E" stroke-width="22" fill="none"/>
+  <circle cx="660" cy="560" r="60" fill="#FFF3C9" opacity=".9"/>
+  <g fill="#C98E4E"><rect x="60" y="300" width="90" height="760"/><rect x="930" y="300" width="90" height="760"/></g>
+  <g fill="#A8703A"><rect x="44" y="290" width="122" height="40" rx="6"/><rect x="914" y="290" width="122" height="40" rx="6"/></g>
+  <path d="M150 360 Q300 440 450 360 M630 360 Q780 440 930 360" stroke="#F28AA6" stroke-width="16" fill="none" stroke-linecap="round" stroke-dasharray="2 26"/>
+  <rect y="1040" width="1080" height="880" fill="#B9814A"/>
+  <path d="M0 1040 H1080" stroke="#93602F" stroke-width="10"/>
+  <g stroke="#A5713E" stroke-width="6"><path d="M0 1200 H1080 M0 1400 H1080 M0 1640 H1080"/><path d="M180 1040 L60 1920 M400 1040 L340 1920 M680 1040 L740 1920 M900 1040 L1020 1920"/></g>
+  <ellipse cx="520" cy="1110" rx="330" ry="40" fill="#8E5A2C" opacity=".5"/>
+  <!-- tongkat -->
+  <path d="M300 520 L250 1060" stroke="#7A4A2B" stroke-width="16" stroke-linecap="round"/>
+  <!-- Asita -->
+  <g id="asita">
+    <path d="M330 1060 Q340 820 420 730 L620 730 Q700 820 720 1060Z" fill="#C0702E"/>
+    <path d="M430 730 Q520 820 620 1060 L560 1060 Q500 860 420 760Z" fill="#9C5522"/>
+    <path d="M580 732 Q640 760 660 820 L620 840 Q600 790 560 770Z" fill="#D49A6C"/>
+    <rect x="482" y="660" width="40" height="80" rx="16" fill="#D49A6C"/>
+    <circle cx="502" cy="590" r="74" fill="#D49A6C"/>
+    <path d="M430 575 Q420 520 455 520 M574 575 Q584 520 549 520" stroke="#F4F1EA" stroke-width="18" fill="none" stroke-linecap="round"/>
+    <path d="M438 612 Q445 700 480 770 Q502 800 524 770 Q560 700 566 612 Q540 650 502 650 Q464 650 438 612Z" fill="#F4F1EA"/>
+    <path d="M478 640 Q502 628 526 640" stroke="#E6E1D6" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M462 566 Q474 556 488 562 M516 562 Q530 556 542 566" stroke="#F4F1EA" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M466 588 Q476 596 486 588" stroke="#3A1F14" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M518 588 Q528 596 538 588" stroke="#3A1F14" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="502" cy="606" r="9" fill="#C08A5E"/>
+    <g id="airmata" fill="#7CC7F2">
+      <path d="M468 598 q-14 26 0 36 q14 -10 0 -36Z"/><path d="M536 598 q-14 26 0 36 q14 -10 0 -36Z"/>
+    </g>
+    <!-- bayi dalam gendongan -->
+    <circle cx="590" cy="770" r="64" fill="url(#gHalo)"/>
+    <ellipse cx="560" cy="820" rx="96" ry="46" fill="#FFFFFF" transform="rotate(-14 560 820)"/>
+    <path d="M480 850 Q560 870 640 800" stroke="#F2B33D" stroke-width="6" fill="none"/>
+    <circle cx="616" cy="776" r="34" fill="#E9B48A"/>
+    <circle cx="622" cy="744" r="9" fill="#2A1A12"/>
+    <path d="M590 770 Q594 748 616 744 Q640 744 646 766 Q630 756 616 756 Q600 756 590 770Z" fill="#2A1A12"/>
+    <circle cx="606" cy="778" r="4" fill="#2A1A12"/><circle cx="626" cy="778" r="4" fill="#2A1A12"/>
+    <path d="M610 790 Q616 795 622 790" stroke="#9A3A2A" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M440 790 Q500 880 600 852" stroke="#D49A6C" stroke-width="30" fill="none" stroke-linecap="round"/>
+    <path d="M660 830 Q640 880 590 870" stroke="#D49A6C" stroke-width="28" fill="none" stroke-linecap="round"/>
+  </g>
+</g>
+
+<!-- ================= M6 · RAJA SUDDHODANA ================= -->
+<g id="s5" opacity="0">
+  <rect width="1080" height="1920" fill="url(#gSenja)"/>
+  <path d="M640 1000 V430 Q800 280 960 430 V1000Z" fill="url(#gJendelaSenja)" opacity=".9"/>
+  <path d="M640 1000 V430 Q800 280 960 430 V1000" stroke="#2A1D44" stroke-width="20" fill="none"/>
+  <path d="M800 330 V1000 M640 650 H960" stroke="#2A1D44" stroke-width="10"/>
+  <g fill="#3A2A5E"><rect x="40" y="280" width="100" height="900"/></g>
+  <rect y="1180" width="1080" height="740" fill="#2A1D44"/>
+  <path d="M120 1180 H960 L1080 1920 H0Z" fill="#7A2E3A"/><path d="M200 1180 H880 L960 1920 H120Z" fill="none" stroke="#F2B33D" stroke-width="10" opacity=".7"/>
+  <g id="raja" transform="translate(0 0)">
+    <path d="M200 1250 Q220 920 400 860 L680 860 Q860 920 880 1250Z" fill="#2F3E8F"/>
+    <path d="M400 860 Q540 960 680 860 L660 900 Q540 1000 420 900Z" fill="#F2B33D"/>
+    <circle cx="540" cy="955" r="18" fill="#C8372D"/>
+    <rect x="500" y="780" width="80" height="100" rx="30" fill="#D9A274"/>
+    <circle cx="540" cy="660" r="140" fill="#D9A274"/>
+    <path d="M400 650 Q405 540 540 530 Q675 540 680 650 Q640 590 540 590 Q440 590 400 650Z" fill="#1E1210"/>
+    <path d="M420 560 L440 420 L480 500 L510 380 L540 470 L570 380 L600 500 L640 420 L660 560 Q540 520 420 560Z" fill="#F2B33D"/>
+    <circle cx="540" cy="470" r="20" fill="#C8372D"/><circle cx="470" cy="520" r="11" fill="#2E8F6A"/><circle cx="610" cy="520" r="11" fill="#2E8F6A"/>
+    <path d="M462 630 Q488 620 514 632 M566 632 Q592 620 618 630" stroke="#1E1210" stroke-width="12" stroke-linecap="round"/>
+    <ellipse cx="490" cy="672" rx="18" ry="20" fill="#FFFFFF"/><ellipse cx="590" cy="672" rx="18" ry="20" fill="#FFFFFF"/>
+    <circle id="pupilKi" cx="498" cy="674" r="10" fill="#1E1210"/><circle id="pupilKa" cx="598" cy="674" r="10" fill="#1E1210"/>
+    <path d="M488 742 Q515 726 540 738 Q565 726 592 742 Q565 752 540 744 Q515 752 488 742Z" fill="#1E1210"/>
+    <path d="M520 764 Q540 770 560 764" stroke="#7A3A26" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <circle cx="402" cy="690" r="22" fill="#C99268"/><circle cx="678" cy="690" r="22" fill="#C99268"/>
+    <circle cx="402" cy="720" r="10" fill="#F2B33D"/><circle cx="678" cy="720" r="10" fill="#F2B33D"/>
+  </g>
+</g>
+
+<!-- ================= M7 · BERSAMBUNG ================= -->
+<g id="s6" opacity="0">
+  <rect width="1080" height="1920" fill="url(#gKartu)"/>
+  <g transform="translate(540 1180) scale(1.15)" opacity=".9"><use href="#teratai"/></g>
+</g>
+</svg>
+
+<!-- lapisan teks (semua di dalam safe area) -->
+<div id="judul" class="lapis"><div class="kecil">KISAH</div><div class="besar">SIDDHARTHA</div><div class="eps">Eps 1 dari 8</div></div>
+<div id="chip" class="lapis"><span>KISAH SIDDHARTHA</span><span class="eps">EPS 1/8</span></div>
+<div id="lokasi" class="lapis"></div>
+<div id="cap"></div>
+<div id="kartu" class="lapis"><div class="b1">Bersambung…</div><div class="b2">EPISODE 2</div><div class="b3">Istana Tanpa Duka</div><div class="b4">Follow biar nggak ketinggalan!</div></div>
+
+<div id="aman">
+  <div class="z" style="left:0;top:0;width:1080px;height:270px"></div>
+  <div class="z" style="left:0;top:1248px;width:1080px;height:672px"></div>
+  <div class="z" style="left:0;top:270px;width:65px;height:978px"></div>
+  <div class="z" style="left:1015px;top:270px;width:65px;height:978px"></div>
+  <div class="kotak"></div>
+  <div class="ui-atas">Reels</div>
+  <div class="ket" style="left:80px;top:200px">tertutup UI atas (14%)</div>
+  <div class="ket" style="left:80px;top:1262px">tertutup caption &amp; tombol (35%)</div>
+  <div class="ik" style="top:1300px"></div><div class="ik" style="top:1420px"></div><div class="ik" style="top:1540px"></div><div class="ik" style="top:1660px"></div>
+  <div class="baris" style="top:1700px;width:300px"></div><div class="baris" style="top:1750px;width:700px"></div><div class="baris" style="top:1800px;width:560px"></div>
+</div>
+</div>
+
+<script>
+/* ===================== NASKAH & WAKTU =====================
+   Tiap kalimat: [mulai, selesai, teks]. Waktu kata dibagi menurut panjang kata.
+   Setelah voiceover ElevenLabs jadi, waktu ini diganti dengan waktu kata yang sebenarnya. */
+const NARASI = [
+  [0.30, 2.70, 'Dulu sekali, lahirlah seorang pangeran yang istimewa.'],
+  [3.10, 8.50, 'Namanya Siddhartha. Dia lahir dari Ratu Mahamaya, di taman bunga Lumbini.'],
+  [9.00, 14.40, 'Konon, bayi itu berjalan tujuh langkah, dan teratai mekar di setiap langkahnya!'],
+  [14.80, 18.90, 'Pertapa bijak bernama Asita datang. "Anak ini kelak menjadi Buddha,'],
+  [18.90, 23.60, 'guru yang sangat bijaksana!" Asita menangis, karena ia tak akan sempat melihatnya.'],
+  [24.10, 26.90, 'Tapi ayahnya, Raja Suddhodana, punya rencana lain…'],
+];
+/* kata kunci (nama tokoh & tempat) diwarnai kuning */
+const KUNCI = ['Siddhartha', 'Ratu', 'Mahamaya', 'Lumbini', 'Asita', 'Buddha', 'Raja', 'Suddhodana', 'tujuh', 'teratai'];
+const DURASI = 30;
+
+/* pecah jadi potongan caption: maks 3 kata / 18 huruf, potong setelah tanda baca */
+function potong(kalimat) {
+  const [a, b, teks] = kalimat, kata = teks.split(/\s+/);
+  const bobot = kata.map(k => k.replace(/[^\p{L}\d]/gu, '').length + 2), total = bobot.reduce((x, y) => x + y, 0);
+  let t = a; const ws = kata.map((k, i) => { const d = (b - a) * bobot[i] / total, w = { k, a: t, b: t + d }; t += d; return w; });
+  const out = []; let cur = [];
+  ws.forEach((w, i) => {
+    cur.push(w);
+    const huruf = cur.map(x => x.k).join(' ').length, akhir = /[.,!?…"]$/.test(w.k), nx = ws[i + 1];
+    if (!nx || cur.length >= 3 || akhir || huruf + 1 + nx.k.length > 18) { out.push(cur); cur = []; }
+  });
+  return out;
+}
+
+function caption(tl) {
+  const wadah = document.getElementById('cap');
+  const semua = NARASI.flatMap(potong);
+  semua.forEach((grp, gi) => {
+    const el = document.createElement('div'); el.className = 'cap';
+    grp.forEach(w => {
+      const s = document.createElement('span'), bersih = w.k.replace(/[^\p{L}]/gu, '');
+      s.textContent = w.k; s.dataset.c = 'w' + (KUNCI.includes(bersih) ? ' kw' : ''); s.className = s.dataset.c;
+      el.appendChild(s); w.el = s;
+    });
+    wadah.appendChild(el);
+    // perkecil bila terlalu lebar (maks 2 baris di 830 px)
+    el.style.visibility = 'visible'; let fs = 92;
+    while ((el.scrollHeight > 200 || el.scrollWidth > 830) && fs > 60) { fs -= 4; el.style.fontSize = fs + 'px'; }
+    el.style.visibility = '';
+    const mulai = grp[0].a, nxt = semua[gi + 1], selesai = nxt && nxt[0].a - grp[grp.length - 1].b < .35 ? nxt[0].a : grp[grp.length - 1].b + .25;
+    tl.set(el, { autoAlpha: 1 }, mulai).fromTo(el, { scale: .82, y: 18 }, { scale: 1, y: 0, duration: .16, ease: 'back.out(3)' }, mulai).set(el, { autoAlpha: 0 }, selesai);
+    grp.forEach(w => tl.set(w.el, { attr: { class: w.el.dataset.c + ' on' } }, w.a).set(w.el, { attr: { class: w.el.dataset.c } }, w.b));
+  });
+}
+
+function adegan(tl) {
+  const ganti = (dari, ke, t) => tl.to(dari, { opacity: 0, duration: .35 }, t).to(ke, { opacity: 1, duration: .35 }, t);
+  // M1 fajar
+  tl.fromTo('#matahari', { scale: .7, transformOrigin: '540px 1080px' }, { scale: 1.1, duration: 3, ease: 'sine.out' }, 0)
+    .from('#terataiBesar', { scale: 0, transformOrigin: '540px 1010px', duration: 1, ease: 'back.out(1.6)' }, .2)
+    .fromTo('#hujanKelopak', { y: -120 }, { y: 260, duration: 3.2, ease: 'none' }, 0)
+    .from('#judul', { y: -40, opacity: 0, duration: .6, ease: 'back.out(2)' }, .3)
+    .to('#judul', { opacity: 0, duration: .3 }, 2.6);
+  // M2 Lumbini
+  ganti('#s1', '#s2', 2.8);
+  tl.fromTo('#chip', { opacity: 0 }, { opacity: 1, duration: .3 }, 2.9)
+    .call(() => {}, null, 2.9).set('#lokasi', { textContent: 'Taman Lumbini' }, 2.9).fromTo('#lokasi', { opacity: 0 }, { opacity: 1, duration: .3 }, 3.0)
+    .fromTo('#s2', { scale: 1.06, transformOrigin: '540px 700px' }, { scale: 1, duration: 6, ease: 'sine.out' }, 2.8)
+    .fromTo('#ratu', { x: 30 }, { x: 0, duration: 1.2, ease: 'power2.out' }, 2.8);
+  // M3 tujuh langkah
+  gsap.set('#bayi', { x: 130 });
+  ganti('#s2', '#s3', 8.7);
+  tl.set('#lokasi', { textContent: 'Tujuh langkah' }, 8.7);
+  const tls = gsap.utils.toArray('#langkah .tl'), xs = [130, 260, 395, 540, 685, 820, 950];
+  tls.forEach((el, i) => {
+    const t = 9.2 + i * .72;
+    tl.fromTo(el, { scale: 0, transformOrigin: 'center bottom' }, { scale: 1, duration: .4, ease: 'back.out(2.4)' }, t);
+    if (i) tl.to('#bayi', { x: xs[i], duration: .62, ease: 'sine.inOut' }, t - .62).to('#bayiLoncat', { y: -18, duration: .31, yoyo: true, repeat: 1, ease: 'sine.out' }, t - .62);
+  });
+  // M4–M5 Asita
+  ganti('#s3', '#s4', 14.5);
+  tl.set('#lokasi', { textContent: 'Pertapa Asita' }, 14.5)
+    .fromTo('#s4', { scale: 1.08, transformOrigin: '520px 700px' }, { scale: 1, duration: 9, ease: 'sine.inOut' }, 14.5)
+    .fromTo('#airmata', { opacity: 0, y: -6 }, { opacity: 1, y: 34, duration: 1.3, ease: 'none', repeat: 6 }, 15.2);
+  // M6 Raja
+  ganti('#s4', '#s5', 23.7);
+  tl.set('#lokasi', { textContent: 'Raja Suddhodana' }, 23.7)
+    .fromTo('#raja', { scale: 1, transformOrigin: '540px 700px' }, { scale: 1.08, duration: 3.4, ease: 'sine.inOut' }, 23.7)
+    .fromTo(['#pupilKi', '#pupilKa'], { x: 0 }, { x: 8, duration: .5, ease: 'power2.inOut' }, 25.2);
+  // M7 bersambung
+  ganti('#s5', '#s6', 27.0);
+  tl.to(['#chip', '#lokasi'], { opacity: 0, duration: .3 }, 27.0)
+    .fromTo('#kartu', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .5, ease: 'back.out(2)' }, 27.2)
+    .fromTo('#kartu .b4', { scale: .9 }, { scale: 1, duration: .4, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 27.9);
+}
+
+window.OPENER = { ready: false, W: 1080, H: 1920 };
+window.AUDIO_PLAN = { vo: [], sfx: [], music: null };
+document.fonts.ready.then(() => {
+  const Q = new URLSearchParams(location.search);
+  if (Q.has('aman')) document.getElementById('aman').classList.add('on');
+  const tl = gsap.timeline({ paused: true });
+  gsap.set('#kartu', { opacity: 0 }); gsap.set(['#chip', '#lokasi'], { opacity: 0 });
+  adegan(tl); caption(tl); tl.set({}, {}, DURASI);
+  const seek = t => { tl.time(Math.min(t, DURASI), false); };
+  Object.assign(window.OPENER, { tl, DURATION: DURASI, seek, ready: true });
+  if (Q.has('t')) seek(+Q.get('t')); else if (!Q.has('render')) { tl.play(0); tl.eventCallback('onComplete', () => tl.play(0)); }
+  // pratinjau di layar kecil: skalakan panggung
+  if (!Q.has('render')) { const s = Math.min(innerWidth / 1080, innerHeight / 1920); document.getElementById('stage').style.transform = `scale(${s})`; }
+});
+</script>
+</body>
+</html>
