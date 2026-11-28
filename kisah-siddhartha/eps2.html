@@ -423,8 +423,9 @@ function hati(g, x, y, s) {
 function adegan(tl) {
   /* ---------- M1 · ramalan ---------- */
   KIT.bintang(tl, '#s1-bintang', 46, [0, 0, 1080, 900], 0, 5, 11);
-  tl.fromTo('#s1-kam', { scale: 1, transformOrigin: '540px 900px' }, { scale: 1.1, duration: 4.9, ease: 'sine.inOut' }, 0)
-    .from('#judul', { y: -40, opacity: 0, duration: .6, ease: 'back.out(2)' }, .15).to('#judul', { opacity: 0, y: -30, duration: .35 }, 1.75)
+  // kamera: lebar → zoom ke mahkota saat "raja besar" → geser ke mangkuk saat "guru suci" → mundur sedikit
+  KIT.kamera(tl, '#s1-kam', [{ t: 0, f: [540, 960], s: 1 }, { t: 2.25, d: .6, f: [250, 760], s: 1.32 }, { t: 3.4, d: .55, f: [830, 760], s: 1.32 }, { t: 4.05, d: .5, f: [540, 880], s: 1.08 }]);
+  tl.from('#judul', { y: -40, opacity: 0, duration: .6, ease: 'back.out(2)' }, .15).to('#judul', { opacity: 0, y: -30, duration: .35 }, 1.75)
     .fromTo('#chip', { opacity: 0 }, { opacity: 1, duration: .3 }, 2.0)
     .from('#s1-bayi', { scale: 0, transformOrigin: '50% 100%', duration: .8, ease: 'back.out(1.8)' }, .25)
     .from('#mahkota', { scale: 0, opacity: 0, transformOrigin: '50% 50%', duration: .6, ease: 'back.out(2.2)' }, .9)
@@ -452,14 +453,14 @@ function adegan(tl) {
   tl.fromTo('#lentera', { y: 0 }, { y: -560, duration: 3.5, ease: 'sine.inOut' }, T.s2a);
   KIT.ulang(tl, '#lentera', T.s2a, T.s2b, { x: '+=28' }, 1.6);
   KIT.ulang(tl, '#lentera-cahaya', T.s2a, T.s2b, { opacity: .55, scale: 1.12, transformOrigin: '50% 50%' }, .5);
-  tl.fromTo('#s2a-kam', { y: 0 }, { y: 260, duration: 2.8, ease: 'sine.inOut' }, T.s2a + .6);
+  KIT.kamera(tl, '#s2a-kam', [{ t: T.s2a - .3, f: [540, 930], s: 1.3 }, { t: T.s2a + .3, d: 3.1, f: [540, 470], s: 1 }], { batas: [0, -300, 1080, 2220] });
 
   /* ---------- M2b · bibi Mahaprajapati ---------- */
   KIT.pudar(tl, '#s2a', '#s2b', T.s2b - .35, .7);
   tl.set('#lokasi', { textContent: 'Bibi Mahaprajapati' }, T.s2b)
-    .fromTo('#s2b-kam', { scale: 1.12, transformOrigin: '540px 700px' }, { scale: 1, duration: 3.2, ease: 'sine.out' }, T.s2b - .35)
     .fromTo('#s2b-awan', { x: 0 }, { x: 90, duration: 3.5, ease: 'none' }, T.s2b - .35)
     .from('#mp', { y: 60, duration: .8, ease: 'back.out(1.6)' }, T.s2b - .2);
+  KIT.kamera(tl, '#s2b-kam', [{ t: T.s2b - .4, f: [570, 740], s: 1.5 }, { t: 8.3, d: 1.1, f: [540, 760], s: 1 }, { t: 9.5, d: 1.2, f: [540, 700], s: 1.06 }]);
   KIT.kibar(tl, '#mp-gendong', T.s2b, T.s3a + .3, 9, 1.6, '50% 60%');
   KIT.napas(tl, '#mp-napas', T.s2b, T.s3a + .3);
   KIT.angguk(tl, '#mp-kepala', T.s2b, T.s3a + .3, 6, 3.2);
@@ -476,7 +477,8 @@ function adegan(tl) {
   tl.fromTo('#pintuKi', { scaleX: .12, transformOrigin: '0% 50%' }, { scaleX: 1, duration: .45, ease: 'power2.in' }, 12.25)
     .fromTo('#pintuKa', { scaleX: .12, transformOrigin: '100% 50%' }, { scaleX: 1, duration: .45, ease: 'power2.in' }, 12.25)
     .fromTo('#s3a-awan', { x: 0 }, { x: -80, duration: 2.6, ease: 'none' }, T.s3a)
-    .fromTo('#s3a-kam', { scale: 1, transformOrigin: '540px 935px' }, { scale: 1.08, duration: 2.3, ease: 'sine.in' }, T.s3a);
+;
+  KIT.kamera(tl, '#s3a-kam', [{ t: T.s3a, f: [540, 800], s: 1 }, { t: 11.9, d: 1.1, f: [540, 935], s: 1.28, ease: 'power1.in' }]);
   KIT.sfx(12.68, 'dentum', .3);
 
   /* ---------- M3b · taman ---------- */
@@ -492,7 +494,7 @@ function adegan(tl) {
   [0, 2, 4, 6].forEach(i => KIT.sfx(T.s3b + .3 + i * .16, 'pop-gelembung', .22));
   KIT.kupu(tl, '#s3b-kupu', 4, [140, 520, 800, 440], T.s3b, T.s4 + .5, 51, 1.9);
   KIT.burung(tl, '#s3b-burung', 3, T.s3b + .2, 3, 480, -1, 52);
-  tl.fromTo('#s3b-kam', { x: 0 }, { x: -24, duration: 2.8, ease: 'sine.inOut' }, T.s3b);
+  KIT.kamera(tl, '#s3b-kam', [{ t: T.s3b, f: [540, 900], s: 1.18 }, { t: T.s3b + .3, d: 2.4, f: [540, 820], s: 1 }]);
 
   /* ---------- M4 · angsa ---------- */
   KIT.sapu(tl, '#s3b', '#s4', T.s4 - .42);
@@ -512,6 +514,8 @@ function adegan(tl) {
     .to('#angsa', { y: -16, duration: .14, yoyo: true, repeat: 1, ease: 'sine.out' }, 17.0);
   KIT.sfx(16.98, 'dentum', .18);
   KIT.kedip(tl, '#angsa-mata', [17.4, 18.8]);
+  KIT.kamera(tl, '#s4-kam', [{ t: T.s4 - .3, f: [540, 760], s: 1 }, { t: 16.45, d: .4, f: [660, 820], s: 1.22, ease: 'power2.out' },
+    { t: 16.95, d: .8, f: [560, 820], s: 1.1 }, { t: 18.4, d: .8, f: [580, 780], s: 1.42 }, { t: 19.8, d: 1.1, f: [620, 700], s: 1 }]);
   // Siddhartha berlari masuk
   tl.fromTo('#sk', { x: -560 }, { x: 0, duration: 1.0, ease: 'power1.out' }, 16.9);
   tl.set('#sk-kakiKi', { rotation: -28, transformOrigin: '50% 0%' }, 16.9).set('#sk-kakiKa', { rotation: 28, transformOrigin: '50% 0%' }, 16.9);
@@ -579,7 +583,7 @@ function adegan(tl) {
     tl.fromTo(h, { x, y: y + 40, scale: 0, opacity: 1 }, { x, y: y - 80, scale: 1.6, duration: 1.0 }, 24.3 + i * .2).to(h, { opacity: 0, duration: .3 }, 25.0 + i * .2);
   });
   KIT.kelopak(tl, '#s5-kelopak', 26, T.s5, T.s6, { y0: -40, y1: 1500 }, 73);
-  tl.fromTo('#s5-kam', { scale: 1, transformOrigin: '540px 640px' }, { scale: 1.06, duration: 3.7, ease: 'sine.inOut' }, T.s5);
+  KIT.kamera(tl, '#s5-kam', [{ t: T.s5, f: [540, 760], s: 1 }, { t: 22.45, d: .8, f: [540, 640], s: 1.3 }, { t: 24.3, d: 1.0, f: [540, 720], s: 1.04 }]);
 
   /* ---------- M6 · di atas tembok ---------- */
   KIT.sapu(tl, '#s5', '#s6', T.s6 - .42);
@@ -600,7 +604,8 @@ function adegan(tl) {
   KIT.burung(tl, '#s6-burung', 4, T.s6 + .4, 3.6, 640, -1, 82);
   tl.fromTo('#s6-jauh', { x: 0 }, { x: -36, duration: 4.6, ease: 'sine.inOut' }, T.s6)
     .fromTo('#s6-dekat', { x: 0 }, { x: -90, duration: 4.6, ease: 'sine.inOut' }, T.s6)
-    .fromTo('#s6-kam', { scale: 1, transformOrigin: '800px 900px' }, { scale: 1.06, duration: 4.6, ease: 'sine.inOut' }, T.s6);
+;
+  KIT.kamera(tl, '#s6-kam', [{ t: T.s6, f: [300, 700], s: 1.4 }, { t: 27.8, d: 1.7, f: [720, 860], s: 1.04 }]);
   KIT.napas(tl, '#sb-napas', T.s6, T.s7 + .3);
   KIT.kibar(tl, '#sb-kain', T.s6, T.s7 + .3, 12, .9, '0% 20%');
   tl.to('#sb-kepala', { rotation: 7, transformOrigin: '50% 100%', duration: 1.2, ease: 'sine.inOut' }, 26.0)

@@ -98,6 +98,26 @@
     }
   };
 
+  /* ---------- kamera: zoom in / zoom out / geser ke titik penting ----------
+     langkah: [{ t, f: [x, y], s, d, ease }] → pada detik t, kamera bergerak (selama d) sehingga titik f
+     tampil di tengah area visual (540, 760) dengan perbesaran s. Langkah pertama langsung dipasang.
+     Tidak pernah memperlihatkan tepi kosong: posisi dibatasi oleh `batas` gambar [x0, y0, x1, y1]. */
+  KIT.kamera = function (tl, sel, langkah, opsi = {}) {
+    const b = opsi.batas || [0, 0, 1080, 1920], c = opsi.tengah || [540, 760];
+    const hitung = ({ f, s }) => {
+      let x = c[0] - s * f[0], y = c[1] - s * f[1];
+      x = Math.min(-s * b[0], Math.max(1080 - s * b[2], x));
+      y = Math.min(-s * b[1], Math.max(1920 - s * b[3], y));
+      return `matrix(${s.toFixed(4)},0,0,${s.toFixed(4)},${x.toFixed(2)},${y.toFixed(2)})`;
+    };
+    // ditulis langsung sebagai atribut transform (svgOrigin GSAP menambah geseran saat dipasang ulang)
+    langkah.forEach((k, i) => {
+      const attr = { transform: hitung(k) };
+      if (i === 0) tl.set(sel, { attr }, k.t);
+      else tl.to(sel, { attr, duration: k.d || 1, ease: k.ease || 'sine.inOut' }, k.t);
+    });
+  };
+
   /* ---------- pergantian adegan ---------- */
   KIT.pudar = (tl, dari, ke, t, d = .4) => tl.to(dari, { opacity: 0, duration: d }, t).to(ke, { opacity: 1, duration: d }, t);
   // tiga pita warna menyapu layar; adegan berganti saat layar tertutup (t + .32)
