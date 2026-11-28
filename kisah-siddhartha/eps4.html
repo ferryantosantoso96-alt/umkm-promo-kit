@@ -80,7 +80,7 @@
 <g id="s3" opacity="0"><g id="s3-kam">
   <rect y="-200" width="1080" height="2320" fill="url(#gMalam)"/>
   <g id="s3-bintang"></g>
-  <circle cx="860" cy="430" r="60" fill="#FFF3C9"/>
+  <circle cx="860" cy="430" r="190" fill="url(#gHalo)" opacity=".45" id="s3-cahayaBulan"/><circle cx="860" cy="430" r="72" fill="#FFF3C9"/>
   <g id="s3-jauh">
     <path d="M-60 920 Q200 820 460 890 T1140 860 V1100 H-60Z" fill="#2B2A5C"/>
     <g id="s3-kota"></g>
@@ -166,7 +166,7 @@ const NARASI = [
   [7.70, 11.00, 'Tapi dia ingin menemukan cara menolong semua orang dari kesedihan.'],
   [11.50, 14.60, 'Diam-diam, dengan kuda putih Kanthaka, dia meninggalkan istana.'],
   [15.10, 18.60, 'Di tepi sungai, dia memotong rambutnya dan memakai jubah sederhana.'],
-  [19.10, 21.00, 'Kini, dia seorang pertapa.'],
+  [19.10, 21.00, 'Kini, dia menjadi pertapa.'],
   [21.40, 24.00, 'Tapi… apakah dia akan menemukan jawabannya?'],
 ];
 const KUNCI = ['Siddhartha', 'Rahula', 'Kanthaka', 'pertapa'];
@@ -220,8 +220,10 @@ function adegan(tl) {
   }
   KIT.napas(tl, '#sb3-napas', T.s3, T.s4 + .4);
   KIT.kibar(tl, '#sb3-kain', T.s3, T.s4 + .4, 12, .9, '0% 20%');
-  tl.to('#sb3-kepala', { rotation: 6, transformOrigin: '50% 100%', duration: 1.2 }, 8.4);
-  KIT.kamera(tl, '#s3-kam', [{ t: T.s3 - .3, f: [300, 640], s: 1.4 }, { t: 8.6, d: 2.4, f: [700, 860], s: 1.02 }], { batas: [0, -200, 1080, 2120] });
+  tl.to('#sb3-kepala', { rotation: 10, transformOrigin: '50% 100%', duration: 1.4 }, 8.4);
+  // kamera bergeser dari punggung Siddhartha ke arah bulan (tanpa zoom out)
+  KIT.kamera(tl, '#s3-kam', [{ t: T.s3 - .3, f: [300, 640], s: 1.35 }, { t: 8.4, d: 2.6, f: [820, 500], s: 1.35 }], { batas: [0, -200, 1080, 2120] });
+  KIT.ulang(tl, '#s3-cahayaBulan', T.s3, T.s4 + .4, { scale: 1.15, opacity: .7, transformOrigin: '50% 50%' }, 1.6);
 
   /* ---------- M4 · berkuda: gerbang terbuka, latar bergeser, Chandaka ikut berlari ---------- */
   KIT.sapu(tl, '#s3', '#s4', T.s4 - .42);

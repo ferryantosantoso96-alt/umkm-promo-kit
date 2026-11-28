@@ -107,10 +107,17 @@
   <circle cx="200" cy="520" r="90" fill="#FFE6B8" opacity=".8"/>
   <path d="M0 1000 Q300 930 540 980 T1080 960 V1920 H0Z" fill="#8C7AA8"/>
   <g transform="translate(420 1150) scale(1.2)" id="w-sd5"></g>
-  <g transform="translate(690 380)"><g id="gelembung">
-    <circle cx="-110" cy="150" r="14" fill="#FFFFFF" opacity=".9"/><circle cx="-80" cy="110" r="20" fill="#FFFFFF" opacity=".9"/>
-    <circle r="120" fill="#FFFFFF" opacity=".95"/><circle r="104" fill="#D6EEF8"/>
-    <g transform="translate(0 40) scale(.55)"><g id="angsaTerbang"><g id="w-angsa"></g></g></g>
+  <defs><clipPath id="klipKenangan"><path d="M-150 30 Q-170 -60 -90 -80 Q-60 -150 20 -128 Q90 -160 130 -90 Q190 -60 160 20 Q170 90 90 96 Q20 130 -50 100 Q-150 110 -150 30Z"/></clipPath></defs>
+  <g transform="translate(688 425) scale(.8)"><g id="gelembung">
+    <circle cx="-150" cy="160" r="12" fill="#FFF6E0" opacity=".85"/><circle cx="-118" cy="120" r="18" fill="#FFF6E0" opacity=".85"/>
+    <path d="M-150 30 Q-170 -60 -90 -80 Q-60 -150 20 -128 Q90 -160 130 -90 Q190 -60 160 20 Q170 90 90 96 Q20 130 -50 100 Q-150 110 -150 30Z" fill="#FFF6E0" stroke="#FFFFFF" stroke-width="14" opacity=".97"/>
+    <g clip-path="url(#klipKenangan)">
+      <rect x="-200" y="-200" width="400" height="400" fill="#DCEFF6"/>
+      <ellipse cx="0" cy="110" rx="220" ry="60" fill="#B9DDA6"/>
+      <use href="#awan" transform="translate(-70 -70) scale(.45)"/>
+      <g transform="translate(0 30) scale(.5)"><g id="angsaTerbang"><g id="w-angsa"></g></g></g>
+      <g id="kenangan-hati"></g>
+    </g>
   </g></g>
 </g></g>
 
@@ -235,10 +242,11 @@ function adegan(tl) {
   KIT.napas(tl, '#sd5-napas', T.s5, T.s6, .02, 3);
   KIT.kedip(tl, '#sd5-mata', [18.8, 20.3]);
   tl.fromTo('#gelembung', { scale: 0, transformOrigin: '20% 80%' }, { scale: 1, duration: .5, ease: 'back.out(2)' }, 18.5)
-    .fromTo('#angsaTerbang', { x: -150, y: 40 }, { x: 150, y: -40, duration: 2.2, ease: 'sine.inOut' }, 18.6)
+    .fromTo('#angsaTerbang', { x: -110, y: 50 }, { x: 70, y: -40, duration: 2.2, ease: 'sine.inOut' }, 18.6)
     .to('#gelembung', { scale: 0, opacity: 0, duration: .3 }, 20.7);
   KIT.ulang(tl, '#angsa-sayap', 18.6, 20.8, { rotation: 48, transformOrigin: '100% 85%' }, .3);
   KIT.sfx(18.5, 'pop-gelembung', .3);
+  KIT.kilau(tl, '#kenangan-hati', 0, 0, 120, 5, 19.2, 305, '#FFFFFF');
   KIT.kamera(tl, '#s5-kam', [{ t: T.s5 - .3, f: [430, 520], s: 1.25 }, { t: T.s5, d: 2.8, f: [500, 500], s: 1.38 }]);
 
   /* ---------- M6 · pertapa: dekat pertapa → lebar → wajah Siddhartha berbinar ---------- */

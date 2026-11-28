@@ -86,7 +86,7 @@ Durasi akhir 32,5 dtk (narasi 0,3–30,0 + kartu bersambung 30,1–32,5). **Anim
 | M3 | Siddhartha menatap kota yang tidur; cahaya kecil di rumah-rumah. | Tapi dia ingin menemukan cara menolong semua orang dari kesedihan. |
 | M4 | Kuda putih Kanthaka melompat keluar gerbang, Chandaka berlari di samping; kamera mengikuti. | Diam-diam, dengan kuda putih Kanthaka, dia meninggalkan istana. |
 | M5 | Tepi sungai saat fajar: rambut dipotong, perhiasan diserahkan ke Chandaka, jubah sederhana. | Di tepi sungai, dia memotong rambutnya dan memakai jubah sederhana. |
-| M6 | Siddhartha berjalan sendirian menuju hutan; kamera mundur pelan. | Kini, dia seorang pertapa. Tapi… apakah dia akan menemukan jawabannya? |
+| M6 | Siddhartha berjalan sendirian menuju hutan; kamera mundur pelan. | Kini, dia menjadi pertapa. Tapi… apakah dia akan menemukan jawabannya? |
 
 ## Eps 5/8 — Jalan Tengah ✏️
 
