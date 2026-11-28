@@ -171,6 +171,8 @@
 
   /* ---------- mulai ---------- */
   KIT.mulai = function (o) {
+    const Q0 = new URLSearchParams(location.search);
+    if (Q0.has('potong')) o.DURASI = Math.min(o.DURASI, +Q0.get('potong'));   // mis. buang kartu "Bersambung"
     window.OPENER = { ready: false, W: 1080, H: 1920 };
     window.AUDIO_PLAN = KIT._audio = Object.assign({ vo: [], sfx: [], music: null }, o.audio || {});
     KIT._audio.sfx = (KIT._audio.sfx || []).slice();
@@ -190,6 +192,9 @@
 
   /* lapisan HTML standar: judul, label, caption, kartu, cek safe area */
   KIT.lapisan = function (o) {
+    // parameter URL: ?chip=BAGIAN 2  ?lanjut (tanpa judul pembuka)  ?kartuEps=BAGIAN 3&kartuJudul=Menjadi Buddha
+    const Q = new URLSearchParams(location.search);
+    o = Object.assign({}, o, { judulEps: Q.get('judulEps') || o.judulEps, chip: Q.get('chip') || o.chip, kartuEps: Q.get('kartuEps') || o.kartuEps, kartuJudul: Q.get('kartuJudul') || o.kartuJudul });
     const st = document.getElementById('stage');
     st.insertAdjacentHTML('beforeend', `
 <div id="judul" class="lapis"><div class="kecil">KISAH</div><div class="besar">SIDDHARTHA</div><div class="eps">${o.judulEps}</div></div>
@@ -206,6 +211,8 @@
   <div class="baris" style="top:1700px;width:300px"></div><div class="baris" style="top:1750px;width:700px"></div><div class="baris" style="top:1800px;width:560px"></div>
 </div>`);
     gsap.set(['#kartu', '#chip', '#lokasi'], { opacity: 0 });
+    if (Q.has('lanjut')) document.getElementById('judul').style.display = 'none';
+    KIT.lanjut = Q.has('lanjut');
   };
 
   window.KIT = KIT;

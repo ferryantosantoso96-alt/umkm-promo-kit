@@ -63,10 +63,10 @@ Durasi akhir 32,5 dtk (narasi 0,3–30,0 + kartu bersambung 30,1–32,5). **Anim
 - Aksi tokoh: berlari, mengelus, angsa mengepak & terbang, saling mengalungkan bunga.
 - Pergantian adegan: sapuan & zoom (bukan sekadar memudar), diberi efek suara lembut dari paket Bonus SFX (whoosh, pop, kilau).
 
-*Eps 3–8: naskah versi anak SD, ditulis sebagai satu alur yang nyambung — menunggu persetujuan.*
+*Eps 3–8: naskah versi anak SD, satu alur yang nyambung (disetujui). Rakit per bagian: `node tools/rakit.js hasil/bagianN.mp4 "epsA.html?chip=BAGIAN N/4" "epsB.html?lanjut&chip=BAGIAN N/4" --musik audio/backsound-B-bagianN.wav`.*
 *Ejaan Sanskerta: Chandaka (kusir; Pali: Channa), Kaundinya (Pali: Kondañña), Kushinagar (Pali: Kusinara).*
 
-## Eps 3/8 — Empat Pemandangan ✏️
+## Eps 3/8 — Empat Pemandangan ✅ *naskah disetujui · pratinjau animasi: `hasil/bagian2-pratinjau-animasi-9x16.mp4`*
 
 | Momen | Visual (gerak & kamera) | Narasi (VO) = caption |
 |---|---|---|
@@ -77,7 +77,7 @@ Durasi akhir 32,5 dtk (narasi 0,3–30,0 + kartu bersambung 30,1–32,5). **Anim
 | M5 | Kilas balik singkat angsa terbang; wajah Siddhartha sedih. | Hati Siddhartha yang penyayang jadi sedih. |
 | M6 | Pertapa berjubah sederhana duduk tenang, cahaya lembut; zoom pelan ke wajahnya yang damai. | Lalu dia melihat seorang pertapa berwajah sangat tenang. "Mungkin dia tahu jawabannya!" |
 
-## Eps 4/8 — Pelepasan Agung ✏️ *(akhir Bagian 2)*
+## Eps 4/8 — Pelepasan Agung ✅ *(akhir Bagian 2) · pratinjau animasi: `hasil/bagian2-pratinjau-animasi-9x16.mp4`*
 
 | Momen | Visual (gerak & kamera) | Narasi (VO) = caption |
 |---|---|---|

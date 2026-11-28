@@ -121,8 +121,11 @@ for i, (s, k) in enumerate(BAGIAN):
     e = BAGIAN[i + 1][0] if i + 1 < len(BAGIAN) else DUR
     ak = AKOR_JENIS[k]
     for j, n in enumerate(ak): URUT.append((s + (e - s) * j / len(ak), n))
-LANGKAH = [M['langkah_mulai'] + i * M['langkah_jarak'] for i in range(7)]   # 7 teratai mekar (sama dengan animasi)
+LANGKAH = [M['langkah_mulai'] + i * M['langkah_jarak'] for i in range(7)]
+if 'langkah_list' in M:   # beberapa rangkaian 7 denting: [[mulai, jarak], ...]
+    LANGKAH = [m + i * j for m, j in M['langkah_list'] for i in range(7)]
 NADA_LANGKAH = [74, 76, 78, 81, 83, 86, 88]          # D5 E5 F#5 A5 B5 D6 E6
+NADA_LANGKAH = NADA_LANGKAH * max(1, len(LANGKAH) // 7)
 PENTA = [62, 64, 66, 69, 71, 74, 76, 78, 81]
 
 def akor_di(t):
