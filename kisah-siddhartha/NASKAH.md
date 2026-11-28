@@ -1,6 +1,8 @@
-# Kisah Siddhartha Gautama — naskah serial Reels
+# Kisah Siddhartha Gautama — naskah
 
-**Format:** 8 episode bersambung (sampai Buddha wafat), masing-masing ±30 detik, 9:16 (1080×1920), 30 fps.
+**Format rilis (YouTube):** satu cerita utuh 8 episode (±4 menit) + dipotong jadi **4 Shorts** (±60 dtk), semua 9:16 (1080×1920), 30 fps.
+Bagian 1 = Eps 1–2 · Bagian 2 = Eps 3–4 · Bagian 3 = Eps 5–6 · Bagian 4 = Eps 7–8. Kalimat penggantung hanya di akhir Eps 2, 4, 6.
+Suara direkam **per episode** (kalau ada salah ucap, cukup ulang satu episode ±500 kredit), lalu dirakit.
 **Penonton:** awam, anak usia SD. **Nada:** tenang, hangat, penuh hormat, bahasa sederhana. Narasi pelan (±2 kata/detik) dengan jeda napas.
 **Sumber kisah:** tradisi riwayat hidup Buddha (Nidānakathā, Sutta Nipāta, Majjhima Nikāya, Lalitavistara).
 Bagian yang bersifat legenda ditandai "dikisahkan". Relief Lalitavistara di Borobudur bisa jadi acuan visual.
@@ -25,7 +27,7 @@ Musik: latar lembut (suling/sitar/singing bowl), tanpa ketukan keras. SFX hanya 
 **Produksi:** suara ElevenLabs **Kak Ceria** (`d15jrIAARvF899pDoC6T`), model `eleven_v4`, 1 take, 499 kredit, file `audio/vo-eps1.mp3`.
 Arahan emosi: pembuka [excited], Lumbini [warmly], tujuh langkah [curious]→[surprised], Asita [softly]/[warmly]/[sad], raja [dramatically].
 Backsound **B · Dongeng Ceria** (sintesis sendiri, gratis) disesuaikan ke waktu VO: `audio/backsound-B-eps1.wav` dari `audio/momen-eps1.json`.
-Durasi akhir 32,5 dtk (narasi 0,3–30,0 + kartu bersambung 30,1–32,5). Render: `node tools/render.js eps1.html hasil/eps1-kisah-siddhartha-9x16.mp4`.
+Durasi akhir 32,5 dtk (narasi 0,3–30,0 + kartu bersambung 30,1–32,5). **Animasi diperbarui** ke gaya Eps 2: gerakan kamera (zoom in/out mengikuti momen), tokoh bernapas & berkedip, kelopak, kupu-kupu, burung, transisi sapuan. Render: `node tools/render.js eps1.html hasil/eps1-kisah-siddhartha-9x16.mp4`.
 
 | Momen | Detik | Visual | Narasi (VO) = caption |
 |---|---|---|---|
@@ -39,8 +41,6 @@ Durasi akhir 32,5 dtk (narasi 0,3–30,0 + kartu bersambung 30,1–32,5). Render
 59 kata, kalimat pendek, kata sulit dihindari. Nama tokoh & tempat diberi warna kuning di caption supaya anak mudah mengingat.
 
 ---
-
-*Eps 2–8 di bawah masih draf awal. Akan ditulis ulang ke bahasa anak SD satu per satu setelah episode sebelumnya disetujui.*
 
 ## Eps 2/8 — Istana Tanpa Duka ✅ *naskah disetujui · pratinjau animasi (tanpa suara narator): `hasil/eps2-pratinjau-animasi-9x16.mp4`*
 
@@ -63,71 +63,70 @@ Durasi akhir 32,5 dtk (narasi 0,3–30,0 + kartu bersambung 30,1–32,5). Render
 - Aksi tokoh: berlari, mengelus, angsa mengepak & terbang, saling mengalungkan bunga.
 - Pergantian adegan: sapuan & zoom (bukan sekadar memudar), diberi efek suara lembut dari paket Bonus SFX (whoosh, pop, kilau).
 
-## Eps 3/8 — Empat Pemandangan
+*Eps 3–8: naskah versi anak SD, ditulis sebagai satu alur yang nyambung — menunggu persetujuan.*
+*Ejaan Sanskerta: Chandaka (kusir; Pali: Channa), Kaundinya (Pali: Kondañña), Kushinagar (Pali: Kusinara).*
 
-| Detik | Visual | Narasi (VO) |
+## Eps 3/8 — Empat Pemandangan ✏️
+
+| Momen | Visual (gerak & kamera) | Narasi (VO) = caption |
 |---|---|---|
-| 0–3 | Kereta kuda keluar gerbang istana. | Satu perjalanan keluar istana mengubah segalanya. |
-| 3–10 | Orang tua bertongkat, punggung bungkuk. | Bersama kusirnya, Channa, ia melihat orang tua renta. "Apakah semua orang akan menua?" "Ya, Pangeran. Termasuk Anda." |
-| 10–17 | Orang sakit terbaring; lalu jenazah diusung keluarganya. | Lalu ia melihat orang sakit… kemudian jenazah yang diusung keluarganya. |
-| 17–24 | Tiga sosok tadi memudar bergantian; wajah Siddhartha merenung. | Tua, sakit, dan mati. Tak seorang pun bisa menghindarinya, bahkan seorang pangeran. |
-| 24–27 | Pertapa berjubah sederhana, wajah teduh, cahaya lembut. | Lalu ia melihat sosok keempat: seorang pertapa yang wajahnya begitu damai. |
-| 27–30 | Kartu: *Bersambung · Eps 4: Pelepasan Agung* | *(musik saja)* |
+| M1 | Kereta kuda keluar gerbang istana, roda berputar, kamera ikut dari samping. | Suatu hari, Siddhartha keluar istana bersama kusirnya, Chandaka. |
+| M2 | Kakek bungkuk bertongkat berjalan pelan; zoom ke wajah Siddhartha yang terkejut. | Dia melihat seorang kakek yang sangat tua. |
+| M3 | Orang sakit terbaring di tikar, keluarga menemani; lalu iring-iringan membawa usungan berhias bunga (tanpa jenazah terlihat). | Lalu orang yang sakit… dan orang yang meninggal dunia. |
+| M4 | Siddhartha bertanya pada Chandaka; Chandaka mengangguk sedih. | "Apakah semua orang akan begitu?" "Ya, Pangeran. Semua orang." |
+| M5 | Kilas balik singkat angsa terbang; wajah Siddhartha sedih. | Hati Siddhartha yang penyayang jadi sedih. |
+| M6 | Pertapa berjubah sederhana duduk tenang, cahaya lembut; zoom pelan ke wajahnya yang damai. | Lalu dia melihat seorang pertapa berwajah sangat tenang. "Mungkin dia tahu jawabannya!" |
 
-## Eps 4/8 — Pelepasan Agung
+## Eps 4/8 — Pelepasan Agung ✏️ *(akhir Bagian 2)*
 
-| Detik | Visual | Narasi (VO) |
+| Momen | Visual (gerak & kamera) | Narasi (VO) = caption |
 |---|---|---|
-| 0–3 | Istana di malam hari, bulan purnama. | Malam itu, ia mengambil keputusan terberat dalam hidupnya. |
-| 3–10 | Di ambang pintu kamar: Yasodhara tidur memeluk bayi. | Putranya, Rahula, baru lahir. Ia menatap istri dan anaknya yang tertidur… tanpa membangunkan mereka. |
-| 10–17 | Kuda putih Kanthaka melintasi gerbang, Channa di sampingnya. | Di usia dua puluh sembilan, ia meninggalkan istana dengan kuda Kanthaka, ditemani Channa. |
-| 17–24 | Tepi Sungai Anoma: rambut dipotong, perhiasan dilepas, jubah sederhana. | Di tepi Sungai Anoma, ia memotong rambutnya, melepas perhiasan, dan mengenakan jubah sederhana. |
-| 24–27 | Siddhartha berjalan sendirian menuju hutan. | Ia bukan lagi pangeran. Ia pencari kebenaran. Tapi jalan di depannya sangat berat… |
-| 27–30 | Kartu: *Bersambung · Eps 5: Jalan Tengah* | *(musik saja)* |
+| M1 | Istana malam, bulan purnama; kamera masuk lewat jendela. | Malam itu, putra Siddhartha baru lahir. Namanya Rahula. |
+| M2 | Yasodhara tidur memeluk bayi; Siddhartha di ambang pintu, tersenyum sayang. | Siddhartha sangat menyayangi istri dan anaknya. |
+| M3 | Siddhartha menatap kota yang tidur; cahaya kecil di rumah-rumah. | Tapi dia ingin menemukan cara menolong semua orang dari kesedihan. |
+| M4 | Kuda putih Kanthaka melompat keluar gerbang, Chandaka berlari di samping; kamera mengikuti. | Diam-diam, dengan kuda putih Kanthaka, dia meninggalkan istana. |
+| M5 | Tepi sungai saat fajar: rambut dipotong, perhiasan diserahkan ke Chandaka, jubah sederhana. | Di tepi sungai, dia memotong rambutnya dan memakai jubah sederhana. |
+| M6 | Siddhartha berjalan sendirian menuju hutan; kamera mundur pelan. | Kini, dia seorang pertapa. Tapi… apakah dia akan menemukan jawabannya? |
 
-## Eps 5/8 — Jalan Tengah
+## Eps 5/8 — Jalan Tengah ✏️
 
-| Detik | Visual | Narasi (VO) |
+| Momen | Visual (gerak & kamera) | Narasi (VO) = caption |
 |---|---|---|
-| 0–3 | Hutan gersang, sosok kurus duduk bersila. | Enam tahun ia menyiksa diri demi mencari jawaban. |
-| 3–10 | Lima pertapa duduk melingkar; tubuh Siddhartha makin kurus. | Bersama lima pertapa, ia hampir tidak makan, hingga tubuhnya tinggal kulit dan tulang. |
-| 10–17 | Ia terjatuh lemah, lalu membuka mata. | Nyaris mati, ia menyadari: menyiksa diri tidak membawa pada kebebasan. |
-| 17–24 | Dawai kecapi: yang terlalu kencang putus, terlalu kendur tak berbunyi, yang pas berdenting merdu. | Seperti dawai kecapi: terlalu kencang akan putus, terlalu kendur tak berbunyi. Ia memilih Jalan Tengah. |
-| 24–27 | Ia makan kembali; lima pertapa berbalik pergi. | Ia mulai makan lagi. Kelima temannya kecewa dan meninggalkannya. Sendirian, ia berjalan menuju sebatang pohon… |
-| 27–30 | Kartu: *Bersambung · Eps 6: Malam Pencerahan* | *(musik saja)* |
+| M1 | Siddhartha belajar dari guru-guru di hutan, lalu bertapa bersama lima pertapa. | Siddhartha belajar dari guru-guru terbaik, lalu bertapa bersama lima pertapa. |
+| M2 | Waktu berlalu (daun berguguran, musim berganti); tubuhnya makin kurus, digambar lembut. | Selama enam tahun, dia hampir tidak makan, sampai tubuhnya sangat kurus. |
+| M3 | Dia terjatuh lemah, lalu membuka mata, cahaya lembut. | Tapi jawabannya belum juga ketemu. Dia sadar: menyiksa diri itu tidak baik. |
+| M4 | Senar kecapi: terlalu kencang → putus; terlalu kendur → diam; pas → berdenting merdu (dengan suara). | Seperti senar kecapi: terlalu kencang putus, terlalu kendur tak berbunyi. Yang pas, bunyinya indah! |
+| M5 | Dia makan lagi; lima pertapa berbalik pergi dengan kecewa. | Itulah Jalan Tengah. Dia mulai makan lagi, dan kelima temannya pergi dengan kecewa. |
 
-## Eps 6/8 — Malam Pencerahan
+## Eps 6/8 — Malam Pencerahan ✏️ *(akhir Bagian 3)*
 
-| Detik | Visual | Narasi (VO) |
+| Momen | Visual (gerak & kamera) | Narasi (VO) = caption |
 |---|---|---|
-| 0–3 | Pohon Bodhi besar di senja hari. Label lokasi: *Bodh Gaya* | Di bawah pohon ini, ia bertekad: aku tidak akan bangkit sebelum tercerahkan. |
-| 3–10 | Sujata mempersembahkan mangkuk nasi susu; Siddhartha duduk bersila. | Pagi itu, Sujata mempersembahkan nasi susu. Petangnya, ia duduk bermeditasi. |
-| 10–17 | Badai, bayangan pasukan Mara, lalu sosok-sosok penggoda; ia tetap diam. | Mara datang menggoda dengan badai, pasukan menakutkan, dan bujukan indah. Ia tetap tenang. |
-| 17–24 | Tangan kanan menyentuh tanah; cahaya menyebar, bayangan Mara lenyap. | Ia menyentuh bumi sebagai saksi. Mara pun sirna. |
-| 24–27 | Fajar purnama, cahaya keemasan di sekeliling pohon Bodhi. | Saat purnama Waisak, di usia tiga puluh lima, Siddhartha menjadi Buddha, Yang Tercerahkan. |
-| 27–30 | Kartu: *Bersambung · Eps 7: Roda Dharma* | Lalu, kepada siapa ia akan mengajar? |
+| M1 | Sujata mempersembahkan mangkuk nasi susu; Siddhartha tersenyum, tubuhnya segar kembali. | Seorang gadis bernama Sujata memberinya semangkuk nasi susu. |
+| M2 | Pohon Bodhi besar saat senja; Siddhartha duduk bersila; label *Bodh Gaya*. | Siddhartha duduk di bawah pohon Bodhi dan berjanji: "Aku tidak akan bangun sebelum menemukan jawabannya." |
+| M3 | Mara datang: awan gelap, angin, bayangan pasukan (tidak seram untuk anak); Siddhartha tetap tenang. | Mara datang mengganggu dengan badai dan pasukan menakutkan. |
+| M4 | Tangan kanan menyentuh bumi; cahaya menyebar, awan gelap lenyap. | Tapi Siddhartha tetap tenang, lalu menyentuh bumi. |
+| M5 | Bulan purnama, cahaya keemasan, kamera mundur memperlihatkan pohon Bodhi bercahaya. | Saat purnama Waisak, dia menjadi Buddha, Yang Tercerahkan! Lalu… kepada siapa dia akan mengajar? |
 
-## Eps 7/8 — Roda Dharma Berputar
+## Eps 7/8 — Roda Dharma Berputar ✏️
 
-| Detik | Visual | Narasi (VO) |
+| Momen | Visual (gerak & kamera) | Narasi (VO) = caption |
 |---|---|---|
-| 0–3 | Lima pertapa melihat sosok berjalan mendekat. | Ajaran pertamanya diberikan kepada lima orang yang dulu meninggalkannya. |
-| 3–9 | Taman Rusa Isipatana (dekat Benares), rusa-rusa, lima pertapa berdiri menyambut. | Di Taman Rusa Isipatana, mereka terpukau oleh ketenangannya. |
-| 9–19 | Empat ikon muncul satu per satu, lalu roda berjari delapan. | Buddha mengajarkan Empat Kebenaran Mulia: ada dukkha, ada sebabnya, dukkha dapat berakhir, dan ada jalannya, yaitu Jalan Mulia Berunsur Delapan. |
-| 19–24 | Kondañña tersenyum; roda Dharma mulai berputar. | Kondañña menjadi yang pertama memahami. Roda Dharma pun mulai berputar. |
-| 24–27 | Ajaran menyebar seperti cahaya ke desa-desa. | Sejak itu, Buddha berkeliling mengajar selama 45 tahun… |
-| 27–30 | Kartu: *Bersambung · Eps 8 (terakhir): Hari Terakhir Sang Buddha* | *(musik saja)* |
+| M1 | Buddha berjalan ke Taman Rusa; rusa-rusa menoleh; label *Sarnath*. | Buddha mencari kelima temannya di Taman Rusa, Sarnath. |
+| M2 | Lima pertapa awalnya berpaling, lalu berdiri menyambut melihat wajah Buddha bercahaya. | Melihat wajahnya yang bersinar, mereka mau mendengarkan. |
+| M3 | Empat gambar muncul satu per satu (awan hujan → akar → matahari terbit → jalan setapak). | Buddha mengajarkan: hidup ada susahnya, susah ada sebabnya, susah bisa berakhir, dan ada jalannya. |
+| M4 | Roda Dharma berjari delapan muncul dan mulai berputar; Kaundinya tersenyum paham. | Itulah Empat Kebenaran Mulia. Kaundinya yang pertama memahaminya. |
+| M5 | Buddha berjalan dari desa ke desa; Yasodhara dan Rahula ikut mendengarkan. | Sejak itu, Buddha berkeliling mengajar dengan penuh kasih. Bahkan keluarganya ikut belajar darinya. |
 
+## Eps 8/8 — Hari Terakhir Sang Buddha ✏️ *(akhir Bagian 4 · tamat)*
 
-## Eps 8/8 — Hari Terakhir Sang Buddha (draf)
-
-| Detik | Visual | Narasi (VO) |
+| Momen | Visual (gerak & kamera) | Narasi (VO) = caption |
 |---|---|---|
-| 0–3 | Buddha tua berjalan pelan bersama murid-murid. | Setelah 45 tahun mengajar, Buddha kini berusia 80 tahun. |
-| 3–10 | Hutan sala di Kusinara; Buddha berbaring miring di antara dua pohon sala. | Di Kusinara, ia berbaring di antara dua pohon sala. Bunga-bunga berguguran di sekelilingnya. |
-| 10–17 | Ananda menangis; Buddha menenangkannya. | Muridnya, Ananda, menangis sedih. Buddha berkata, semua yang ada pasti berubah. |
-| 17–24 | Para murid duduk tenang mendengarkan. | Pesan terakhirnya: "Berjuanglah dengan tekun." |
-| 24–30 | Cahaya lembut, pohon sala, kartu penutup: *Tamat · Semoga semua makhluk berbahagia* | Buddha wafat dengan damai, tapi ajarannya tetap hidup sampai hari ini. Semoga semua makhluk berbahagia. |
+| M1 | Montase Buddha mengajar di banyak tempat, rambut kian memutih. | Selama 45 tahun, Buddha mengajar di banyak tempat. |
+| M2 | Hutan sala di Kushinagar; Buddha berbaring miring dengan tenang di antara dua pohon sala; bunga berguguran. | Saat berusia 80 tahun, di Kushinagar, dia berbaring tenang di antara dua pohon sala. |
+| M3 | Ananda menangis; Buddha menenangkannya dengan lembut. | Muridnya, Ananda, menangis. Buddha berkata: "Semua hal pasti berubah. Teruslah berlatih dengan tekun." |
+| M4 | Cahaya lembut menyebar; murid-murid duduk tenang; lentera-lentera menyala. | Buddha wafat dengan damai. Tapi ajarannya tetap hidup sampai sekarang. |
+| M5 | Kartu penutup: *Tamat · Semoga semua makhluk berbahagia*. | Semoga semua makhluk berbahagia. |
 
 ---
 
