@@ -194,14 +194,14 @@
   KIT.lapisan = function (o) {
     // parameter URL: ?chip=BAGIAN 2  ?lanjut (tanpa judul pembuka)  ?kartuEps=BAGIAN 3&kartuJudul=Menjadi Buddha
     const Q = new URLSearchParams(location.search);
-    o = Object.assign({}, o, { judulEps: Q.get('judulEps') || o.judulEps, chip: Q.get('chip') || o.chip, kartuEps: Q.get('kartuEps') || o.kartuEps, kartuJudul: Q.get('kartuJudul') || o.kartuJudul });
+    o = Object.assign({}, o, { judulEps: Q.get('judulEps') || o.judulEps, chip: Q.get('chip') || o.chip, kartuEps: Q.get('kartuEps') || o.kartuEps, kartuJudul: Q.get('kartuJudul') || o.kartuJudul, kartuB1: Q.get('kartuB1') || o.kartuB1 || 'Bersambung…', kartuB4: Q.get('kartuB4') || o.kartuB4 || 'Follow biar nggak ketinggalan!' });
     const st = document.getElementById('stage');
     st.insertAdjacentHTML('beforeend', `
 <div id="judul" class="lapis"><div class="kecil">KISAH</div><div class="besar">SIDDHARTHA</div><div class="eps">${o.judulEps}</div></div>
 <div id="chip" class="lapis"><span>KISAH SIDDHARTHA</span><span class="eps">${o.chip}</span></div>
 <div id="lokasi" class="lapis"></div>
 <div id="cap"></div>
-<div id="kartu" class="lapis"><div class="b1">Bersambung…</div><div class="b2">${o.kartuEps}</div><div class="b3">${o.kartuJudul}</div><div class="b4">Follow biar nggak ketinggalan!</div></div>
+<div id="kartu" class="lapis"><div class="b1">${o.kartuB1}</div><div class="b2">${o.kartuEps}</div><div class="b3">${o.kartuJudul}</div><div class="b4">${o.kartuB4}</div></div>
 <div id="aman">
   <div class="z" style="left:0;top:0;width:1080px;height:270px"></div><div class="z" style="left:0;top:1248px;width:1080px;height:672px"></div>
   <div class="z" style="left:0;top:270px;width:65px;height:978px"></div><div class="z" style="left:1015px;top:270px;width:65px;height:978px"></div>

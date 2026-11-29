@@ -28,7 +28,7 @@ Musik: latar lembut (suling/sitar/singing bowl), tanpa ketukan keras. SFX hanya 
 **Produksi:** suara ElevenLabs **Kak Ceria** (`d15jrIAARvF899pDoC6T`), model `eleven_v4`, 1 take, 499 kredit, file `audio/vo-eps1.mp3`.
 Arahan emosi: pembuka [excited], Lumbini [warmly], tujuh langkah [curious]→[surprised], Asita [softly]/[warmly]/[sad], raja [dramatically].
 Backsound **B · Dongeng Ceria** (sintesis sendiri, gratis) disesuaikan ke waktu VO: `audio/backsound-B-eps1.wav` dari `audio/momen-eps1.json`.
-Durasi akhir 32,5 dtk (narasi 0,3–30,0 + kartu bersambung 30,1–32,5). **Animasi diperbarui** ke gaya Eps 2: gerakan kamera (zoom in/out mengikuti momen), tokoh bernapas & berkedip, kelopak, kupu-kupu, burung, transisi sapuan. Render: `node tools/render.js eps1.html hasil/eps1-kisah-siddhartha-9x16.mp4`.
+Durasi akhir 32,5 dtk (narasi 0,3–30,0 + kartu bersambung 30,1–32,5). **Animasi diperbarui** ke gaya Eps 2: gerakan kamera (zoom in/out mengikuti momen), tokoh bernapas & berkedip, kelopak, kupu-kupu, burung, transisi sapuan. Hasil: bagian pertama `hasil/episode1-pratinjau-9x16.mp4`.
 
 | Momen | Detik | Visual | Narasi (VO) = caption |
 |---|---|---|---|
@@ -78,7 +78,7 @@ Durasi akhir 32,5 dtk (narasi 0,3–30,0 + kartu bersambung 30,1–32,5). **Anim
 | M5 | Kilas balik singkat angsa terbang; wajah Siddhartha sedih. | Hati Siddhartha yang penyayang jadi sedih. |
 | M6 | Pertapa berjubah sederhana duduk tenang, cahaya lembut; zoom pelan ke wajahnya yang damai. | Lalu dia melihat seorang pertapa berwajah sangat tenang. "Mungkin dia tahu jawabannya!" |
 
-## Eps 4/8 — Pelepasan Agung ✅ *(akhir Bagian 2) · pratinjau animasi: `hasil/episode2-pratinjau-9x16.mp4`*
+## Eps 4/8 — Pelepasan Agung ✅ *(akhir Episode 2) · pratinjau animasi: `hasil/episode2-pratinjau-9x16.mp4`*
 
 | Momen | Visual (gerak & kamera) | Narasi (VO) = caption |
 |---|---|---|
@@ -89,7 +89,7 @@ Durasi akhir 32,5 dtk (narasi 0,3–30,0 + kartu bersambung 30,1–32,5). **Anim
 | M5 | Tepi sungai saat fajar: rambut dipotong, perhiasan diserahkan ke Chandaka, jubah sederhana. | Di tepi sungai, dia memotong rambutnya dan memakai jubah sederhana. |
 | M6 | Siddhartha berjalan sendirian menuju hutan; kamera mundur pelan. | Kini, dia menjadi pertapa. Tapi… apakah dia akan menemukan jawabannya? |
 
-## Eps 5/8 — Jalan Tengah ✏️
+## Eps 5/8 — Jalan Tengah ✅ *pratinjau: `hasil/episode3-pratinjau-9x16.mp4`*
 
 | Momen | Visual (gerak & kamera) | Narasi (VO) = caption |
 |---|---|---|
@@ -99,7 +99,7 @@ Durasi akhir 32,5 dtk (narasi 0,3–30,0 + kartu bersambung 30,1–32,5). **Anim
 | M4 | Senar kecapi: terlalu kencang → putus; terlalu kendur → diam; pas → berdenting merdu (dengan suara). | Seperti senar kecapi: terlalu kencang putus, terlalu kendur tak berbunyi. Yang pas, bunyinya indah! |
 | M5 | Dia makan lagi; lima pertapa berbalik pergi dengan kecewa. | Itulah Jalan Tengah. Dia mulai makan lagi, dan kelima temannya pergi dengan kecewa. |
 
-## Eps 6/8 — Malam Pencerahan ✏️ *(akhir Bagian 3)*
+## Eps 6/8 — Malam Pencerahan ✅ *(akhir Episode 3) · pratinjau: `hasil/episode3-pratinjau-9x16.mp4`*
 
 | Momen | Visual (gerak & kamera) | Narasi (VO) = caption |
 |---|---|---|
@@ -109,7 +109,7 @@ Durasi akhir 32,5 dtk (narasi 0,3–30,0 + kartu bersambung 30,1–32,5). **Anim
 | M4 | Tangan kanan menyentuh bumi; cahaya menyebar, awan gelap lenyap. | Tapi Siddhartha tetap tenang, lalu menyentuh bumi. |
 | M5 | Bulan purnama, cahaya keemasan, kamera mundur memperlihatkan pohon Bodhi bercahaya. | Saat purnama Waisak, dia menjadi Buddha, Yang Tercerahkan! Lalu… kepada siapa dia akan mengajar? |
 
-## Eps 7/8 — Roda Dharma Berputar ✏️
+## Eps 7/8 — Roda Dharma Berputar ✅ *pratinjau: `hasil/episode4-pratinjau-9x16.mp4`*
 
 | Momen | Visual (gerak & kamera) | Narasi (VO) = caption |
 |---|---|---|
@@ -119,7 +119,7 @@ Durasi akhir 32,5 dtk (narasi 0,3–30,0 + kartu bersambung 30,1–32,5). **Anim
 | M4 | Roda Dharma berjari delapan muncul dan mulai berputar; Kaundinya tersenyum paham. | Itulah Empat Kebenaran Mulia. Kaundinya yang pertama memahaminya. |
 | M5 | Buddha berjalan dari desa ke desa; Yasodhara dan Rahula ikut mendengarkan. | Sejak itu, Buddha berkeliling mengajar dengan penuh kasih. Bahkan keluarganya ikut belajar darinya. |
 
-## Eps 8/8 — Hari Terakhir Sang Buddha ✏️ *(akhir Bagian 4 · tamat)*
+## Eps 8/8 — Hari Terakhir Sang Buddha ✅ *(tamat) · pratinjau: `hasil/episode4-pratinjau-9x16.mp4`*
 
 | Momen | Visual (gerak & kamera) | Narasi (VO) = caption |
 |---|---|---|

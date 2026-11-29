@@ -14,6 +14,8 @@
     let belakang = '', depan = '';
     if (o.rambut === 'sanggul') belakang = `<g id="${id}-sanggul"><circle cx="0" cy="${cy - 66}" r="26" fill="${wr}"/></g>`;
     if (['sanggul', 'panjang', 'pendek'].includes(o.rambut)) depan += topi(wr);
+    if (o.rambut === 'ikal') { depan += `<circle cx="0" cy="${cy - 80}" r="24" fill="#2A1A3A"/>` + topi('#2A1A3A');
+      for (let i = 0; i < 9; i++) { const a = Math.PI + (i + .5) / 9 * Math.PI; depan += `<circle cx="${Math.cos(a) * 56}" cy="${cy - 22 + Math.sin(a) * 42}" r="9" fill="#3A2A4E"/>`; } }
     if (o.rambut === 'putih') depan += `<ellipse cx="-58" cy="${cy - 6}" rx="16" ry="24" fill="#F4F1EA"/><ellipse cx="58" cy="${cy - 6}" rx="16" ry="24" fill="#F4F1EA"/><path d="M-40 ${cy - 52} Q0 ${cy - 66} 40 ${cy - 52}" stroke="#F4F1EA" stroke-width="10" fill="none" stroke-linecap="round"/>`;
     if (o.rambut === 'serban') depan += `<path d="M-68 ${cy - 4} Q-74 ${cy - 82} 0 ${cy - 90} Q74 ${cy - 82} 68 ${cy - 4} Q42 ${cy - 40} 0 ${cy - 40} Q-42 ${cy - 40} -68 ${cy - 4}Z" fill="${o.warnaSerban || '#D96C2C'}"/><path d="M-60 ${cy - 30} Q0 ${cy - 60} 60 ${cy - 30}" stroke="rgba(0,0,0,.15)" stroke-width="8" fill="none"/><circle cx="0" cy="${cy - 64}" r="11" fill="${EMAS}"/>`;
     if (o.ikatKepala) depan += `<g id="${id}-ikat"><path d="M-58 ${cy - 30} Q0 ${cy - 54} 58 ${cy - 30}" stroke="${EMAS}" stroke-width="10" fill="none"/><circle cx="0" cy="${cy - 43}" r="7" fill="${MERAH}"/></g>`;
@@ -105,7 +107,7 @@
         ${o.rambut === 'putih' ? `<path d="M-40 -360 Q-36 -404 6 -398 Q40 -400 48 -372 Q20 -386 -4 -380 Q-30 -376 -40 -340Z" fill="#F4F1EA"/>` : `<path d="M-40 -350 Q-36 -404 6 -398 Q44 -400 50 -366 Q24 -382 -2 -378 Q-30 -372 -40 -330Z" fill="${o.warnaRambut || GELAP}"/>`}
         ${o.serban ? `<path d="M-42 -360 Q-40 -414 8 -416 Q52 -412 52 -368 Q26 -386 -4 -384 Q-30 -380 -42 -360Z" fill="${o.serban}"/>` : ''}
         <circle cx="52" cy="-350" r="8" fill="${k}"/><circle cx="30" cy="-360" r="5" fill="#2A1A12"/>
-        <path d="M26 -330 Q34 -326 40 -332" stroke="#9A3A2A" stroke-width="4" fill="none" stroke-linecap="round"/>
+        ${o.sedih ? '<path d="M26 -326 Q34 -333 40 -326" stroke="#9A3A2A" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M20 -376 L38 -372" stroke="#2A1A12" stroke-width="4" stroke-linecap="round"/>' : '<path d="M26 -330 Q34 -326 40 -332" stroke="#9A3A2A" stroke-width="4" fill="none" stroke-linecap="round"/>'}
       </g>
     </g></g>`;
   };
@@ -129,24 +131,80 @@
     </g></g>`;
   };
 
-  /* ---------- pertapa duduk bersila (tinggi ±430) ---------- */
+  /* ---------- pertapa duduk bersila (tinggi ±430) ----------
+     o: kurus, mataBuka, rambut ('pendek' | 'putih' | 'ikal' = rambut Buddha), janggut:'putih', urna, mangkuk, tanganBumi */
   T.pertapaDuduk = function (id, o = {}) {
-    const k = o.kulit || '#D9A67E', j = o.warnaJubah || '#E8902E';
+    const k = o.kulit || '#D9A67E', j = o.warnaJubah || '#E8902E', ku = o.kurus ? .74 : 1, bw = 96 * ku, sw = 60 * ku;
+    let rambut = '';
+    if (o.rambut === 'pendek') rambut = `<path d="M-60 -404 Q-52 -456 0 -456 Q52 -456 60 -404 Q38 -428 0 -428 Q-38 -428 -60 -404Z" fill="${GELAP}"/>`;
+    if (o.rambut === 'ikal') { rambut = `<path d="M-60 -404 Q-52 -458 0 -458 Q52 -458 60 -404 Q38 -428 0 -428 Q-38 -428 -60 -404Z" fill="#2A1A3A"/><circle cx="0" cy="-468" r="22" fill="#2A1A3A"/>`;
+      for (let i = 0; i < 9; i++) { const a = Math.PI + (i + .5) / 9 * Math.PI; rambut += `<circle cx="${Math.cos(a) * 52}" cy="${-420 + Math.sin(a) * 40}" r="9" fill="#3A2A4E"/>`; } }
+    if (o.rambut === 'putih') rambut = `<ellipse cx="-56" cy="-400" rx="14" ry="22" fill="#F4F1EA"/><ellipse cx="56" cy="-400" rx="14" ry="22" fill="#F4F1EA"/><path d="M-36 -446 Q0 -458 36 -446" stroke="#F4F1EA" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+    const kepalaRx = o.kurus ? 50 : 58;
+    const mata = o.mataBuka ? `<ellipse cx="-19" cy="-392" rx="6" ry="8" fill="#2A1A12"/><ellipse cx="19" cy="-392" rx="6" ry="8" fill="#2A1A12"/>`
+      : `<path d="M-28 -390 Q-19 -382 -10 -390 M10 -390 Q19 -382 28 -390" stroke="#3A1F14" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+    const janggut = o.janggut === 'putih' ? `<path d="M-44 -380 Q-40 -300 -8 -262 Q0 -254 8 -262 Q40 -300 44 -380 Q24 -350 0 -350 Q-24 -350 -44 -380Z" fill="#F4F1EA"/>` : '';
+    const pipi = o.kurus ? `<path d="M-34 -384 Q-30 -368 -34 -352 M34 -384 Q30 -368 34 -352" stroke="rgba(90,50,30,.35)" stroke-width="4" fill="none" stroke-linecap="round"/>`
+      : `<circle cx="-32" cy="-372" r="9" fill="#F08A80" opacity=".4"/><circle cx="32" cy="-372" r="9" fill="#F08A80" opacity=".4"/>`;
+    const tangan = o.tanganBumi
+      ? `<ellipse cx="-14" cy="-96" rx="34" ry="18" fill="${k}"/>
+         <g id="${id}-lenganKa"><path d="M${sw - 4} -288 Q${bw + 4} -200 22 -104" stroke="${k}" stroke-width="${o.kurus ? 15 : 20}" fill="none" stroke-linecap="round"/></g>
+         <g id="${id}-tanganBumi" opacity="0"><path d="M${sw - 4} -288 Q${bw + 30} -170 ${bw + 34} -26" stroke="${k}" stroke-width="${o.kurus ? 15 : 20}" fill="none" stroke-linecap="round"/><ellipse cx="${bw + 36}" cy="-16" rx="17" ry="10" fill="${k}"/></g>`
+      : `<ellipse cx="0" cy="-96" rx="${50 * ku}" ry="20" fill="${k}"/>`;
+    const mangkuk = o.mangkuk ? `<g id="${id}-mangkuk"><path d="M-46 -110 Q-46 -70 0 -70 Q46 -70 46 -110Z" fill="#8A4A22"/><ellipse cx="0" cy="-110" rx="46" ry="10" fill="#C98A4E"/><ellipse cx="0" cy="-112" rx="38" ry="7" fill="#FFF6E0"/></g>` : '';
     return `<g id="${id}"><circle id="${id}-halo" cx="0" cy="-330" r="190" fill="url(#gHalo)"/><g id="${id}-napas">
-      <ellipse cx="0" cy="-46" rx="160" ry="50" fill="${j}"/>
-      <path d="M-96 -60 Q-104 -230 -60 -300 Q0 -322 60 -300 Q104 -230 96 -60Z" fill="${j}"/>
-      <path d="M-60 -300 Q10 -200 70 -70" stroke="rgba(0,0,0,.14)" stroke-width="12" fill="none"/>
-      <path d="M30 -312 Q64 -310 70 -272 L62 -240 Q44 -270 22 -282Z" fill="${k}"/>
-      <ellipse cx="0" cy="-96" rx="50" ry="20" fill="${k}"/>
-      <rect x="-15" y="-344" width="30" height="48" rx="12" fill="${k}"/>
-      <g id="${id}-kepala"><circle cx="0" cy="-394" r="58" fill="${k}"/>
-        ${o.rambut === 'pendek' ? `<path d="M-60 -404 Q-52 -456 0 -456 Q52 -456 60 -404 Q38 -428 0 -428 Q-38 -428 -60 -404Z" fill="${GELAP}"/>` : ''}
-        <circle cx="-58" cy="-388" r="10" fill="${k}"/><circle cx="58" cy="-388" r="10" fill="${k}"/>
-        <path d="M-28 -390 Q-19 -382 -10 -390 M10 -390 Q19 -382 28 -390" stroke="#3A1F14" stroke-width="5" fill="none" stroke-linecap="round"/>
-        <path d="M-11 -364 Q0 -356 11 -364" stroke="#9A3A2A" stroke-width="5" fill="none" stroke-linecap="round"/>
-        <circle cx="-32" cy="-372" r="9" fill="#F08A80" opacity=".4"/><circle cx="32" cy="-372" r="9" fill="#F08A80" opacity=".4"/>
+      <ellipse cx="0" cy="-46" rx="${o.kurus ? 140 : 160}" ry="50" fill="${j}"/>
+      <path d="M${-bw} -60 Q${-bw - 8} -230 ${-sw} -300 Q0 -322 ${sw} -300 Q${bw + 8} -230 ${bw} -60Z" fill="${j}"/>
+      <path d="M${-sw} -300 Q10 -200 ${bw - 26} -70" stroke="rgba(0,0,0,.14)" stroke-width="12" fill="none"/>
+      <path d="M${sw - 30} -312 Q${sw + 4} -310 ${sw + 10} -272 L${sw + 2} -240 Q${sw - 16} -270 ${sw - 38} -282Z" fill="${k}"/>
+      ${tangan}${mangkuk}
+      <rect x="${o.kurus ? -11 : -15}" y="-344" width="${o.kurus ? 22 : 30}" height="48" rx="11" fill="${k}"/>
+      <g id="${id}-kepala"><ellipse cx="0" cy="-394" rx="${kepalaRx}" ry="58" fill="${k}"/>${rambut}
+        <circle cx="${-kepalaRx}" cy="-388" r="10" fill="${k}"/><circle cx="${kepalaRx}" cy="-388" r="10" fill="${k}"/>
+        ${o.urna ? '<circle cx="0" cy="-420" r="5" fill="#F7E3B0"/>' : ''}
+        <g id="${id}-mata">${mata}</g>${pipi}${janggut}
+        <g id="${id}-senyum"><path d="M-11 -364 Q0 -356 11 -364" stroke="#9A3A2A" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+        <g id="${id}-sedih" opacity="0"><path d="M-11 -358 Q0 -366 11 -358" stroke="#9A3A2A" stroke-width="5" fill="none" stroke-linecap="round"/></g>
       </g>
     </g></g>`;
+  };
+
+  /* ---------- rusa tampak samping (menghadap kanan), tinggi ±280 ---------- */
+  T.rusa = function (id, o = {}) {
+    const c = o.warna || '#C98A4E', c2 = '#B07840';
+    return `<g id="${id}"><g id="${id}-napas">
+      <rect x="-62" y="-130" width="14" height="128" rx="6" fill="${c2}"/><rect x="48" y="-130" width="14" height="128" rx="6" fill="${c2}"/>
+      <ellipse cx="0" cy="-150" rx="92" ry="44" fill="${c}"/>
+      <circle cx="-30" cy="-160" r="7" fill="#F7EBD8"/><circle cx="6" cy="-170" r="6" fill="#F7EBD8"/><circle cx="30" cy="-150" r="7" fill="#F7EBD8"/>
+      <path d="M-90 -160 Q-112 -170 -104 -146Z" fill="#F7EBD8"/>
+      <rect x="-80" y="-130" width="15" height="128" rx="6" fill="${c}"/><rect x="66" y="-130" width="15" height="128" rx="6" fill="${c}"/>
+      <path d="M60 -170 Q80 -220 96 -246 L124 -230 Q104 -200 90 -150Z" fill="${c}"/>
+      <g id="${id}-kepala"><ellipse cx="122" cy="-246" rx="36" ry="22" transform="rotate(20 122 -246)" fill="${c}"/>
+        <path d="M100 -266 L88 -292 L112 -272Z" fill="${c}"/><circle cx="120" cy="-254" r="4" fill="#2A1A12"/><circle cx="152" cy="-232" r="5" fill="#3A2A1A"/>
+        ${o.tanduk ? '<path d="M112 -270 L118 -320 M118 -300 L134 -312 M104 -272 L94 -318 M96 -300 L82 -310" stroke="#8A5A34" stroke-width="5" stroke-linecap="round"/>' : ''}</g>
+    </g></g>`;
+  };
+
+  /* ---------- Buddha berbaring miring (parinirvana), titik (0,0) = tengah bawah alas ---------- */
+  T.buddhaBerbaring = function (id) {
+    const k = '#D9A67E', j = '#E8902E';
+    let ikal = ''; for (let i = 0; i < 7; i++) { const a = Math.PI * 1.08 + i / 6 * Math.PI * .84; ikal += `<circle cx="${-262 + Math.cos(a) * 44}" cy="${-182 + Math.sin(a) * 40}" r="8" fill="#3A2A4E"/>`; }
+    return `<g id="${id}">
+      <rect x="-330" y="-40" width="660" height="40" rx="10" fill="#B07840"/><rect x="-320" y="-60" width="640" height="26" rx="10" fill="#F2DDB8"/>
+      <circle id="${id}-halo" cx="-262" cy="-176" r="120" fill="url(#gHalo)"/>
+      <g id="${id}-napas">
+        <ellipse cx="-280" cy="-90" rx="70" ry="30" fill="#E58FA8"/>
+        <path d="M-210 -150 Q0 -190 250 -126 Q290 -100 262 -60 L-210 -60 Q-240 -100 -210 -150Z" fill="${j}"/>
+        <path d="M-180 -140 Q20 -150 240 -100" stroke="rgba(0,0,0,.14)" stroke-width="10" fill="none"/>
+        <ellipse cx="276" cy="-74" rx="22" ry="14" fill="${k}"/>
+        <path d="M-210 -80 Q-250 -100 -280 -130" stroke="${k}" stroke-width="20" fill="none" stroke-linecap="round"/>
+        <g id="${id}-kepala"><circle cx="-262" cy="-176" r="50" fill="${k}"/>
+          <path d="M-310 -184 Q-300 -228 -258 -226 Q-218 -222 -214 -184 Q-236 -204 -262 -204 Q-288 -204 -310 -184Z" fill="#2A1A3A"/>${ikal}
+          <circle cx="-262" cy="-236" r="16" fill="#2A1A3A"/>
+          <path d="M-284 -172 Q-276 -166 -268 -172 M-256 -172 Q-248 -166 -240 -172" stroke="#3A1F14" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M-270 -150 Q-262 -144 -254 -150" stroke="#9A3A2A" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <circle cx="-262" cy="-192" r="4" fill="#F7E3B0"/></g>
+      </g></g>`;
   };
 
   /* ---------- kuda tampak samping (menghadap kanan) ---------- */
