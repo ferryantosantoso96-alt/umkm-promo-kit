@@ -1,7 +1,8 @@
 # Kisah Siddhartha Gautama — naskah
 
-**Format rilis (YouTube):** satu cerita utuh 8 episode (±4 menit) + dipotong jadi **4 Shorts** (±60 dtk), semua 9:16 (1080×1920), 30 fps.
-Bagian 1 = Eps 1–2 · Bagian 2 = Eps 3–4 · Bagian 3 = Eps 5–6 · Bagian 4 = Eps 7–8. Kalimat penggantung hanya di akhir Eps 2, 4, 6.
+**Format rilis (YouTube):** **4 episode** (±60 dtk, 9:16) untuk Shorts + satu video utuh (±4 menit). Label di layar: "EPS 1/4" … "EPS 4/4".
+Episode 1 = Eps lama 1–2 (Pangeran Istimewa) · Episode 2 = Eps lama 3–4 (Meninggalkan Istana) · Episode 3 = Eps lama 5–6 (Menjadi Buddha) · Episode 4 = Eps lama 7–8 (Ajaran untuk Dunia).
+Kalimat penggantung hanya di akhir Eps lama 2, 4, 6. Hasil pratinjau: `hasil/episode1-pratinjau-9x16.mp4`, `hasil/episode2-pratinjau-9x16.mp4`.
 Suara direkam **per episode** (kalau ada salah ucap, cukup ulang satu episode ±500 kredit), lalu dirakit.
 **Penonton:** awam, anak usia SD. **Nada:** tenang, hangat, penuh hormat, bahasa sederhana. Narasi pelan (±2 kata/detik) dengan jeda napas.
 **Sumber kisah:** tradisi riwayat hidup Buddha (Nidānakathā, Sutta Nipāta, Majjhima Nikāya, Lalitavistara).
@@ -63,10 +64,10 @@ Durasi akhir 32,5 dtk (narasi 0,3–30,0 + kartu bersambung 30,1–32,5). **Anim
 - Aksi tokoh: berlari, mengelus, angsa mengepak & terbang, saling mengalungkan bunga.
 - Pergantian adegan: sapuan & zoom (bukan sekadar memudar), diberi efek suara lembut dari paket Bonus SFX (whoosh, pop, kilau).
 
-*Eps 3–8: naskah versi anak SD, satu alur yang nyambung (disetujui). Rakit per bagian: `node tools/rakit.js hasil/bagianN.mp4 "epsA.html?chip=BAGIAN N/4" "epsB.html?lanjut&chip=BAGIAN N/4" --musik audio/backsound-B-bagianN.wav`.*
+*Eps 3–8: naskah versi anak SD, satu alur yang nyambung (disetujui). Rakit per episode: `node tools/rakit.js hasil/episodeN.mp4 "epsA.html?chip=EPS N/4&judulEps=Episode N dari 4" "epsB.html?lanjut&chip=EPS N/4&kartuEps=EPISODE N+1&kartuJudul=…" --musik audio/backsound-B-episodeN.wav` (tambahkan `potong=30.1` pada halaman pertama bila punya kartu bersambung).*
 *Ejaan Sanskerta: Chandaka (kusir; Pali: Channa), Kaundinya (Pali: Kondañña), Kushinagar (Pali: Kusinara).*
 
-## Eps 3/8 — Empat Pemandangan ✅ *naskah disetujui · pratinjau animasi: `hasil/bagian2-pratinjau-animasi-9x16.mp4`*
+## Eps 3/8 — Empat Pemandangan ✅ *naskah disetujui · pratinjau animasi: `hasil/episode2-pratinjau-9x16.mp4`*
 
 | Momen | Visual (gerak & kamera) | Narasi (VO) = caption |
 |---|---|---|
@@ -77,7 +78,7 @@ Durasi akhir 32,5 dtk (narasi 0,3–30,0 + kartu bersambung 30,1–32,5). **Anim
 | M5 | Kilas balik singkat angsa terbang; wajah Siddhartha sedih. | Hati Siddhartha yang penyayang jadi sedih. |
 | M6 | Pertapa berjubah sederhana duduk tenang, cahaya lembut; zoom pelan ke wajahnya yang damai. | Lalu dia melihat seorang pertapa berwajah sangat tenang. "Mungkin dia tahu jawabannya!" |
 
-## Eps 4/8 — Pelepasan Agung ✅ *(akhir Bagian 2) · pratinjau animasi: `hasil/bagian2-pratinjau-animasi-9x16.mp4`*
+## Eps 4/8 — Pelepasan Agung ✅ *(akhir Bagian 2) · pratinjau animasi: `hasil/episode2-pratinjau-9x16.mp4`*
 
 | Momen | Visual (gerak & kamera) | Narasi (VO) = caption |
 |---|---|---|

@@ -426,7 +426,7 @@ function adegan(tl) {
   // kamera: lebar → zoom ke mahkota saat "raja besar" → geser ke mangkuk saat "guru suci" → mundur sedikit
   KIT.kamera(tl, '#s1-kam', [{ t: 0, f: [540, 960], s: 1 }, { t: 2.25, d: .6, f: [250, 760], s: 1.32 }, { t: 3.4, d: .55, f: [830, 760], s: 1.32 }, { t: 4.05, d: .5, f: [540, 880], s: 1.08 }]);
   tl.from('#judul', { y: -40, opacity: 0, duration: .6, ease: 'back.out(2)' }, .15).to('#judul', { opacity: 0, y: -30, duration: .35 }, 1.75)
-    .fromTo('#chip', { opacity: 0 }, { opacity: 1, duration: .3 }, 2.0)
+    .fromTo('#chip', { opacity: 0 }, { opacity: 1, duration: .3 }, KIT.lanjut ? 0 : 2.0)
     .from('#s1-bayi', { scale: 0, transformOrigin: '50% 100%', duration: .8, ease: 'back.out(1.8)' }, .25)
     .from('#mahkota', { scale: 0, opacity: 0, transformOrigin: '50% 50%', duration: .6, ease: 'back.out(2.2)' }, .9)
     .from('#mangkuk', { scale: 0, opacity: 0, transformOrigin: '50% 50%', duration: .6, ease: 'back.out(2.2)' }, 1.1);
